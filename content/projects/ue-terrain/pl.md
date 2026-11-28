@@ -1,0 +1,2 @@
+- teren z siatki sześcianów sterowany szerokością i rozmiarem,
+- spawnowanie aktorów, materiały, skrypty edytora.

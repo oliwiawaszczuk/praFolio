@@ -1,0 +1,3 @@
+- drag-and-drop combining of matching items,
+- quests with rewards,
+- recipes as ScriptableObjects.

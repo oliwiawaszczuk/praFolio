@@ -1,0 +1,190 @@
+---
+import { Image } from "astro:assets";
+import { rngFrom } from "../lib/rng";
+import { media } from "../lib/projects";
+import type { Category } from "../lib/model";
+
+interface Props {
+  id: string;
+  category: Category;
+  cover?: string;
+  alt?: string;
+  /** Width hint for the optimised image. */
+  width?: number;
+  eager?: boolean;
+}
+const { id, category, cover, alt = "", width = 640, eager = false } = Astro.props;
+const img = cover ? media(id, cover) : undefined;
+
+// Generated cover art when there is no image: one motif per category, seeded by the project id.
+const W = 320;
+const H = 180;
+const r = rngFrom(id);
+const f = (n: number) => n.toFixed(1);
+let shapes = "";
+
+if (!img) {
+  if (category === "research") {
+    const peaks = Array.from({ length: 7 }, () => ({ x: 20 + r() * 280, h: 20 + r() * 110, w: 1.5 + r() * 3 }));
+    let d = "";
+    for (let x = 0; x <= W; x += 2) {
+      let y = H - 28 - 4 * Math.sin(x / 23 + r() * 0.3);
+      for (const p of peaks) y -= p.h * Math.exp(-((x - p.x) ** 2) / (2 * p.w * p.w));
+      d += `${x === 0 ? "M" : "L"}${x} ${f(y)}`;
+    }
+    shapes = `<path d="${d}" class="ln" />`;
+    for (const p of peaks.sort((a, b) => b.h - a.h).slice(0, 2))
+      shapes += `<line x1="${f(p.x)}" x2="${f(p.x)}" y1="18" y2="${H - 20}" class="mk" /><circle cx="${f(p.x)}" cy="${f(H - 28 - p.h)}" r="3" class="dot" />`;
+  } else if (category === "tools") {
+    const nodes = Array.from({ length: 5 }, (_, i) => ({ x: 22 + i * 58 + r() * 10, y: 30 + r() * 100 }));
+    for (let i = 0; i < nodes.length - 1; i++) {
+      const a = nodes[i];
+      const b = nodes[i + 1];
+      shapes += `<path d="M${f(a.x + 44)} ${f(a.y + 12)} C${f(a.x + 70)} ${f(a.y + 12)} ${f(b.x - 26)} ${f(b.y + 12)} ${f(b.x)} ${f(b.y + 12)}" class="ln" />`;
+    }
+    for (const n of nodes)
+      shapes += `<rect x="${f(n.x)}" y="${f(n.y)}" width="44" height="24" rx="5" class="node" /><circle cx="${f(n.x + 44)}" cy="${f(n.y + 12)}" r="3" class="dot" /><circle cx="${f(n.x)}" cy="${f(n.y + 12)}" r="3" class="dot" />`;
+  } else if (category === "notebook") {
+    const n = 2 + Math.floor(r() * 4);
+    const J = 10 + r() * 10;
+    const c = W / 2;
+    let d = "";
+    const coef = Array.from({ length: n + 1 }, (_, k) => {
+      let v = 1;
+      for (let i = 0; i < k; i++) v = (v * (n - i)) / (i + 1);
+      return v;
+    });
+    const max = Math.max(...coef);
+    for (let x = 0; x <= W; x += 1) {
+      let y = 0;
+      coef.forEach((v, k) => {
+        const pos = c + (k - n / 2) * J * 2.2;
+        y += (v / max) * (1 / (1 + ((x - pos) / 2.6) ** 2));
+      });
+      d += `${x === 0 ? "M" : "L"}${x} ${f(H - 30 - y * 110)}`;
+    }
+    shapes = `<path d="${d}" class="ln" />`;
+    coef.forEach((_, k) => {
+      const pos = c + (k - n / 2) * J * 2.2;
+      shapes += `<line x1="${f(c)}" y1="24" x2="${f(pos)}" y2="52" class="mk" />`;
+    });
+  } else if (category === "dev") {
+    for (let row = 0; row < 11; row++) {
+      let x = 24 + Math.floor(r() * 4) * 14;
+      const y = 22 + row * 13;
+      const parts = 1 + Math.floor(r() * 4);
+      for (let k = 0; k < parts; k++) {
+        const w = 14 + r() * 54;
+        if (x + w > W - 20) break;
+        shapes += `<rect x="${f(x)}" y="${y}" width="${f(w)}" height="6" rx="3" class="${r() < 0.25 ? "hl" : "bar"}" />`;
+        x += w + 8;
+      }
+    }
+  } else {
+    for (let i = 0; i < 9; i++) {
+      let x = r() * W;
+      let y = r() * H;
+      let d = `M${f(x)} ${f(y)}`;
+      for (let s = 0; s < 4; s++) {
+        if (s % 2 === 0) x += (r() - 0.5) * 160;
+        else y += (r() - 0.5) * 100;
+        d += `L${f(x)} ${f(y)}`;
+      }
+      shapes += `<path d="${d}" class="ln trace" /><circle cx="${f(x)}" cy="${f(y)}" r="4" class="via" />`;
+    }
+    shapes += `<rect x="${W / 2 - 34}" y="${H / 2 - 24}" width="68" height="48" rx="4" class="node" />`;
+  }
+}
+---
+
+<div class="cover" style={`--cat: var(--cat-${category})`}>
+  {
+    img?.type === "image" ? (
+      <Image src={img.src} alt={alt} width={width} loading={eager ? "eager" : "lazy"} />
+    ) : img?.type === "video" ? (
+      <video src={img.src} muted playsinline loop autoplay preload="metadata" />
+    ) : (
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id={`g-${id}`} width="16" height="16" patternUnits="userSpaceOnUse">
+            <path d="M16 0H0V16" fill="none" class="grid" />
+          </pattern>
+        </defs>
+        <rect width={W} height={H} fill={`url(#g-${id})`} />
+        <g class="art" set:html={shapes} />
+      </svg>
+    )
+  }
+</div>
+
+<style>
+  .cover {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 80% 0%, color-mix(in srgb, var(--cat) 16%, transparent), transparent 60%),
+      var(--bg-deepest);
+  }
+  .cover :global(img),
+  .cover video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease);
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+  .art {
+    transition: transform 0.6s var(--ease);
+    transform-origin: center;
+  }
+  :global(.card:hover) .art,
+  :global(.card:hover) .cover :global(img) {
+    transform: scale(1.04);
+  }
+  .cover :global(.grid) {
+    stroke: var(--line-1);
+    stroke-width: 1;
+  }
+  .cover :global(.ln) {
+    fill: none;
+    stroke: var(--cat);
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+  }
+  .cover :global(.trace) {
+    stroke-width: 2.4;
+    opacity: 0.55;
+  }
+  .cover :global(.mk) {
+    stroke: var(--cat);
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+    opacity: 0.5;
+  }
+  .cover :global(.dot) {
+    fill: var(--bg-deepest);
+    stroke: var(--cat);
+    stroke-width: 1.6;
+  }
+  .cover :global(.via) {
+    fill: var(--bg-deepest);
+    stroke: var(--cat);
+    stroke-width: 2;
+  }
+  .cover :global(.node) {
+    fill: var(--bg-panel-2);
+    stroke: color-mix(in srgb, var(--cat) 60%, transparent);
+    stroke-width: 1.2;
+  }
+  .cover :global(.bar) {
+    fill: var(--line-3);
+  }
+  .cover :global(.hl) {
+    fill: var(--cat);
+    opacity: 0.75;
+  }
+</style>

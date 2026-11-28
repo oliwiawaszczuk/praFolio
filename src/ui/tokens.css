@@ -1,0 +1,105 @@
+/* Design tokens — the praSzczur / praTexEditOR look, defined once.
+   Components use var(--…) only; no raw hex values in component styles. */
+
+:root {
+  --bg-page: #1b1b1b;
+  --bg-app: #333;
+  --bg-panel: #262626;
+  --bg-panel-2: #2c2c2c;
+  --bg-deep: #1f1f1f;
+  --bg-deepest: #121212;
+  --bg-raised: #303030;
+
+  --accent: #ffc951;
+  --accent-ink: #1b1b1b;
+  --accent-a10: rgba(255, 201, 81, 0.1);
+  --accent-a15: rgba(255, 201, 81, 0.15);
+  --accent-a25: rgba(255, 201, 81, 0.25);
+  --accent-a40: rgba(255, 201, 81, 0.4);
+  --accent-a70: rgba(255, 201, 81, 0.7);
+
+  --text: #e0e0e0;
+  --text-strong: #f4f4f4;
+  --text-dim-1: rgba(255, 255, 255, 0.64);
+  --text-dim-2: rgba(255, 255, 255, 0.48);
+  --text-dim-3: rgba(255, 255, 255, 0.34);
+  --text-dim-4: rgba(255, 255, 255, 0.2);
+
+  --line-1: rgba(255, 255, 255, 0.06);
+  --line-2: rgba(255, 255, 255, 0.1);
+  --line-3: rgba(255, 255, 255, 0.16);
+  --hover: rgba(255, 255, 255, 0.05);
+  --backdrop: rgba(0, 0, 0, 0.6);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+  --ok: #7bc47f;
+  --danger: #ff6b6b;
+
+  /* Category hues — deliberately not the accent (praSzczur port palette). */
+  --cat-research: #ffc951;
+  --cat-tools: #5b9bd5;
+  --cat-notebook: #4db6ac;
+  --cat-dev: #b48ce0;
+  --cat-hardware: #7bc47f;
+
+  /* Status hues. */
+  --st-idea: #90a4ae;
+  --st-planned: #90a4ae;
+  --st-learning: #4db6ac;
+  --st-active: #ffc951;
+  --st-paused: #f2994a;
+  --st-done: #7bc47f;
+
+  /* Scientific plots. */
+  /* Terminal widget (praftCMD palette) and macOS window buttons. */
+  --ansi-blue: #5b9bd5;
+  --ansi-teal: #4db6ac;
+  --ansi-green: #7bc47f;
+  --mac-close: #ff5f57;
+  --mac-min: #febc2e;
+  --mac-max: #28c840;
+
+  /* LaTeX widget: editor syntax and the notatki.sty page colours. */
+  --syn-cmd: #82b6e4;
+  --syn-title: #ffd97d;
+  --syn-math: #7fcbc2;
+  --paper: #ffffff;
+  --paper-dim: #8a8a8a;
+  --paper-line: rgba(0, 0, 0, 0.05);
+  --tex-ink: #2b2b2b;
+  --tex-accent: #c98a00;
+  --tex-blue: #3b6fb6;
+  --tex-green: #3f8f5b;
+  --tex-orange: #d9822b;
+  --tex-red: #c0453a;
+  --tex-violet: #7a55b3;
+
+  --plot-bg: #141414;
+  --plot-grid: rgba(255, 255, 255, 0.07);
+  --plot-axis: rgba(255, 255, 255, 0.4);
+  --plot-line: #ffc951;
+  --plot-line-2: #5b9bd5;
+  --plot-line-3: #f06292;
+
+  --font-ui: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-text: "Inter Variable", system-ui, sans-serif;
+
+  --fs-xs: 0.7rem;
+  --fs-sm: 0.78rem;
+  --fs-md: 0.88rem;
+  --fs-lg: 1rem;
+  --fs-xl: 1.35rem;
+  --fs-2xl: clamp(1.8rem, 4vw, 2.8rem);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --t-fast: 0.15s;
+  --t-med: 0.3s;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --sidebar-w: 248px;
+  --tabbar-h: 64px;
+
+  color-scheme: dark;
+}

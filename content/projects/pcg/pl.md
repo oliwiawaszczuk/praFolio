@@ -1,0 +1,3 @@
+- generatory terenu i jaskiń działające w grze,
+- prototypy algorytmów w Pythonie,
+- porównania wyników przed i po zmianie parametrów.

@@ -1,0 +1,38 @@
+# Metadane projektu. Opis: pl.md / en.md obok. Pliki zdjęć wrzucaj do tego folderu.
+title:
+  pl: "praTRD"
+  en: "praTRD"
+summary:
+  pl: "Dane DICOM w 3D z pipeline'ami jako graf node'ów - filtry, siatki, własne node'y. Inspiracja: 3D Slicer."
+  en: "3D DICOM data with node-graph pipelines - filters, meshes, custom nodes. Inspired by 3D Slicer."
+category: tools   # research | tools | notebook | dev | hardware
+status: active   # idea | planned | learning | active | paused | done
+start: "2026-10"
+end: "now"   # RRRR-MM albo now
+order: 2
+tags: [DICOM, 3D, medical imaging, node graph]
+stack: [Tauri, Rust, Svelte, Python, VTK]
+cover: screen-cta.jpg
+gallery:
+  - file: screen-cta.jpg
+    caption:
+      pl: "Angio-TK głowy: przekroje w oknie Angio, tętniak z adnotacji (żółty kontur) i naczynia w 3D. Publiczna, zanonimizowana próbka."
+      en: "Head CTA: slices in an angio window, the annotated aneurysm (yellow outline) and vessels in 3D. Public, anonymised sample."
+  - file: screen-vessels-3d.jpg
+    caption:
+      pl: "Naczynia koła Willisa jako siatka 3D: próg kontrastu minus poszerzona maska kości; żółty - tętniak z pliku STL."
+      en: "Circle of Willis vessels as a 3D mesh: contrast threshold minus a dilated bone mask; yellow - the aneurysm from an STL file."
+  - file: screen-skull.jpg
+    caption:
+      pl: "Drugi graf na tej samej serii: resampling 0,8 mm → próg kości → największa wyspa → siatka → decymacja."
+      en: "A second graph on the same series: 0.8 mm resampling → bone threshold → largest island → mesh → decimation."
+  - file: screen-skull-3d.jpg
+    caption:
+      pl: "Czaszka i kręgosłup szyjny z 621 przekrojów TK."
+      en: "Skull and cervical spine from 621 CT slices."
+# Linki = „pinezki” na stronie projektu (brak linków = nic się nie pokazuje). kind: code | demo | web | paper | data | video | docs
+links: []
+# links:
+#   - kind: code
+#     url: https://github.com/oliwiawaszczuk/...
+related: [praimg, prahand3d]

@@ -1,0 +1,3 @@
+- natychmiastowe wiadomości i lista znajomych,
+- dwukierunkowa komunikacja przez Socket.IO,
+- zaszyfrowane dane logowania i trwała historia rozmów.

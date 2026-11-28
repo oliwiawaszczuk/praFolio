@@ -1,0 +1,3 @@
+- UI translated from Figma pixel-perfect,
+- Zustand state, Tailwind styling,
+- API integration with error handling.

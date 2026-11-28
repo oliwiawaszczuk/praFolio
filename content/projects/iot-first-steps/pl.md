@@ -1,0 +1,4 @@
+- odczyt temperatury przez bit-banging i prosta akwizycja **sygnału EKG**,
+- pierwsze I2C: moduł RTC i wyświetlanie czasu po wciśnięciu przycisku,
+- **filtr RC** do kondycjonowania sygnału,
+- zestaw rezystorów, czujników i modułów do szybkiego prototypowania.

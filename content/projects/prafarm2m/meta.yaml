@@ -1,0 +1,21 @@
+# Metadane projektu. Opis: pl.md / en.md obok. Pliki zdjęć wrzucaj do tego folderu.
+title:
+  pl: "praFarm2M"
+  en: "praFarm2M"
+summary:
+  pl: "Symulator farmy 2D w Godot: pola, nawadnianie, etapy wzrostu roślin."
+  en: "A 2D farming simulator in Godot: plots, watering, crop growth stages."
+category: dev   # research | tools | notebook | dev | hardware
+status: done   # idea | planned | learning | active | paused | done
+start: "2024-09"
+order: 15
+tags: [gamedev, 2D, simulation]
+stack: [Godot]
+cover: praFarm2M.png
+gallery:
+  - praFarm2M.png
+# Linki = „pinezki” na stronie projektu (brak linków = nic się nie pokazuje). kind: code | demo | web | paper | data | video | docs
+links: []
+# links:
+#   - kind: code
+#     url: https://github.com/oliwiawaszczuk/...

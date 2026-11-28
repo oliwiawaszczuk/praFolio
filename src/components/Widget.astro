@@ -1,0 +1,28 @@
+---
+import MsiExplorer from "../widgets/msi/MsiExplorer.svelte";
+import NmrMultiplet from "../widgets/nmr/NmrMultiplet.svelte";
+import IsotopePattern from "../widgets/ms/IsotopePattern.svelte";
+import NodeGraph from "../widgets/graph/NodeGraph.svelte";
+import Terminal from "../widgets/term/Terminal.svelte";
+import LatexEditor from "../widgets/latex/LatexEditor.svelte";
+import { portfolioTree } from "../lib/termfs";
+import { widgetText } from "../lib/widgets";
+import type { Locale } from "../lib/i18n";
+import type { WidgetId } from "../lib/model";
+
+interface Props {
+  widget: WidgetId;
+  locale: Locale;
+  project?: string;
+}
+const { widget, locale, project } = Astro.props;
+const text = widgetText(widget, locale);
+const tree = widget === "terminal" ? await portfolioTree(locale, text) : null;
+---
+
+{widget === "msi" && <MsiExplorer client:visible text={text} locale={locale} />}
+{widget === "nmr" && <NmrMultiplet client:visible text={text} locale={locale} />}
+{widget === "isotopes" && <IsotopePattern client:visible text={text} locale={locale} />}
+{widget === "nodegraph" && <NodeGraph client:visible text={text} locale={locale} photo={project === "praimg"} />}
+{tree && <Terminal client:visible text={text} locale={locale} root={tree} />}
+{widget === "latex" && <LatexEditor client:visible text={text} locale={locale} />}

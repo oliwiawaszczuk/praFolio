@@ -1,0 +1,248 @@
+# Wszystkie teksty strony w jednym miejscu.
+# Każde pole tekstowe ma wersję `pl:` (wymagana) i `en:` (jeśli brak, pokaże się polska).
+# Po zmianie: zapisz plik, odśwież stronę w przeglądarce (./dev.sh) albo wypchnij na GitHuba.
+
+person:
+  name: Oliwia Waszczuk
+  initials: pra
+  role:
+    pl: Informatyka w nauce i medycynie
+    en: Computing for science & medicine
+  # Pusty adres = przycisk e-mail się nie pokaże.
+  email: "oliwiawaszczuk123@gmail.com"
+  location:
+    pl: Polska, Kraków
+    en: Poland, Cracow
+  # Kierunek studiów (pokazuje się pod imieniem w „O mnie”). Usuń, żeby ukryć.
+  studies:
+    pl: Informatyka medyczna · AGH w Krakowie · od 2024
+    en: Medical Informatics · AGH University of Krakow · since 2024
+  links:
+    - kind: github
+      url: https://github.com/oliwiawaszczuk
+      label: { pl: GitHub, en: GitHub }
+    - kind: web
+      url: https://portfolio-oliwia-waszczuk.vercel.app
+      label: { pl: Poprzednie portfolio, en: Previous portfolio }
+    # Dopisz później, np.:
+    # - kind: orcid
+    #   url: https://orcid.org/0000-0000-0000-0000
+    #   label: { pl: ORCID, en: ORCID }
+
+home:
+  kicker:
+    pl: programistka → nauka
+    en: software engineer → science
+  title:
+    pl: Buduję narzędzia, żeby lepiej rozumieć dane naukowe.
+    en: I build tools to understand scientific data better.
+  lead:
+    pl: >-
+      Od lat tworzę oprogramowanie, a obecnie łączę te umiejętności z naukami przyrodniczymi. Specjalizuję się w analizie danych z obrazowania metodą spektrometrii mas (MALDI-TOF imaging): przetwarzaniu widm, wizualizacji rozkładu związków w tkankach i identyfikacji małocząsteczkowych metabolitów, w tym neuroprzekaźników. Poszerzam wiedzę z chemii organicznej i spektroskopii NMR, aby lepiej interpretować dane od strony chemicznej.
+    en: >-
+      I spent years writing apps and games. Now I work on mass spectrometry imaging, NMR
+      and medical image analysis.
+  ctaPrimary: { pl: Zobacz badania, en: See research }
+  ctaSecondary: { pl: O mnie, en: About me }
+  showcaseHint:
+    pl: Moje narzędzia od środka. Kliknij nazwę, żeby przełączyć, albo zrzut, żeby otworzyć projekt.
+    en: My tools from the inside. Tap a name to switch or the screenshot to open the project.
+  # Mała pigułka pod przyciskami na starcie; prowadzi do „Szukam” w „O mnie”.
+  open:
+    pl: Jestem otwarta na nowe wyzwania naukowe i realne projekty badawcze
+    en: Open to new scientific challenges and real research projects
+  nowTitle: { pl: Teraz pracuję nad, en: Currently working on }
+  areasTitle: { pl: Od czego zacząć, en: Where to start }
+  alsoTitle: { pl: "Wcześniej i obok:", en: "Earlier and alongside:" }
+
+sections:
+  research:
+    title: { pl: Badania, en: Research }
+    short: { pl: Badania, en: Research }
+    lead:
+      pl: Problemy badawcze, nad którymi pracuję. Pokazuję pytanie, metodę, wstępne obserwacje i to, czego jeszcze nie wiem.
+      en: Research problems I work on. The question, the method, early observations and what I don't know yet.
+  tools:
+    title: { pl: Narzędzia, en: Tools }
+    short: { pl: Narzędzia, en: Tools }
+    lead:
+      pl: Aplikacje, które buduję do pracy z danymi naukowymi i do własnej pracy. Szybkie, lokalne, z grafami node'ów.
+      en: Apps I build for working with scientific data and for my own workflow. Fast, local, node-graph based.
+  notebook:
+    title: { pl: Notatnik, en: Notebook }
+    short: { pl: Notatnik, en: Notebook }
+    lead:
+      pl: Czego się uczę. Każdy temat ma status i coś do kliknięcia, bo najlepiej widzieć efekty.
+      en: What I am learning. Each topic has a status and something to play with, because I understand best when I can change a parameter and see the effect.
+  dev:
+    title: { pl: Programowanie, en: Software }
+    short: { pl: Programowanie, en: Software }
+    lead:
+      pl: Wcześniejsze projekty programistyczne - web, mobile, desktop, gry, silnik 3D. Fundament, z którego dziś korzystam.
+      en: Earlier software projects - web, mobile, desktop, games, a 3D engine. The foundation I build on today.
+  hardware:
+    title: { pl: Elektronika i IoT, en: Electronics & IoT }
+    short: { pl: Elektronika, en: Hardware }
+    lead:
+      pl: Mikrokontrolery, czujniki, prototypy i CAD. Część skończona, część czeka na swoją kolej - kiedyś wrócę.
+      en: Microcontrollers, sensors, prototypes and CAD. Some finished, some waiting their turn.
+  log:
+    title: { pl: Dziennik, en: Log }
+    short: { pl: Dziennik, en: Log }
+    lead:
+      pl: Krótkie wpisy o postępach. Małe kroki, ale widać kierunek.
+      en: Short progress notes. Small steps, but the direction shows.
+  about:
+    title: { pl: O mnie, en: About }
+    short: { pl: O mnie, en: About }
+    lead:
+      pl: Kim jestem, skąd przychodzę i czego szukam.
+      en: Who I am, where I come from and what I am looking for.
+
+navGroups:
+  science: { pl: Nauka, en: Science }
+  engineering: { pl: Inżynieria, en: Engineering }
+  me: { pl: Ja, en: Me }
+
+status:
+  idea: { pl: pomysł, en: idea }
+  planned: { pl: w planach, en: planned }
+  learning: { pl: uczę się, en: learning }
+  active: { pl: w toku, en: in progress }
+  paused: { pl: wstrzymane, en: paused }
+  done: { pl: gotowe, en: done }
+
+links:
+  code: { pl: Kod, en: Code }
+  demo: { pl: Demo, en: Demo }
+  web: { pl: Strona, en: Website }
+  paper: { pl: Publikacja, en: Paper }
+  data: { pl: Dane, en: Data }
+  video: { pl: Wideo, en: Video }
+  docs: { pl: Dokumentacja, en: Docs }
+  github: { pl: GitHub, en: GitHub }
+  orcid: { pl: ORCID, en: ORCID }
+
+ui:
+  menu: { pl: Więcej, en: More }
+  close: { pl: Zamknij, en: Close }
+  back: { pl: Wróć, en: Back }
+  all: { pl: Wszystko, en: All }
+  search: { pl: Szukaj w tej sekcji…, en: Search this section… }
+  empty: { pl: Nic tu nie pasuje do filtrów., en: Nothing matches these filters. }
+  clearFilters: { pl: Wyczyść filtry, en: Clear filters }
+  open: { pl: Otwórz, en: Open }
+  where: { pl: Gdzie to znaleźć, en: Where to find it }
+  lab: { pl: Laboratorium, en: Lab }
+  labHint: { pl: "interaktywne, działa na dotyk i myszkę", en: "interactive, works with touch and mouse" }
+  loadingWidget: { pl: Ładuję widget…, en: Loading widget… }
+  gallery: { pl: Galeria, en: Gallery }
+  galleryEmpty:
+    pl: Zrzuty ekranu pojawią się wkrótce.
+    en: Screenshots coming soon.
+  prev: { pl: Poprzednie, en: Previous }
+  next: { pl: Następne, en: Next }
+  related: { pl: Powiązane, en: Related }
+  period: { pl: Okres, en: Period }
+  now: { pl: teraz, en: now }
+  stack: { pl: Technologie, en: Stack }
+  tags: { pl: Tematy, en: Topics }
+  progress: { pl: Postęp, en: Progress }
+  status: { pl: Status, en: Status }
+  language: { pl: Język, en: Language }
+  seeAll: { pl: Zobacz wszystko, en: See all }
+  # Formy liczby mnogiej oddzielone "|": 1 | 2-4 | 5+ (po angielsku: 1 | wiele)
+  projectsCount: { pl: "projekt|projekty|projektów", en: "project|projects" }
+  details: { pl: Szczegóły, en: Details }
+  contact: { pl: Kontakt, en: Contact }
+  plannedSlot: { pl: Miejsce na kolejny projekt, en: Room for the next project }
+  notFound: { pl: Nie ma takiej strony., en: This page does not exist. }
+  goHome: { pl: Na start, en: Go home }
+  footer:
+    pl: Zbudowane z pasji.
+    en: Built with passion.
+  prevImage: { pl: Poprzednie zdjęcie, en: Previous image }
+  nextImage: { pl: Następne zdjęcie, en: Next image }
+  enlarge: { pl: Powiększ, en: Enlarge }
+  pathTitle: { pl: Droga, en: Path }
+
+logKinds:
+  start: { pl: start, en: started }
+  progress: { pl: postęp, en: progress }
+  learn: { pl: nauka, en: learning }
+  ship: { pl: gotowe, en: shipped }
+  idea: { pl: pomysł, en: idea }
+
+about:
+  # Wyróżniona karta pod imieniem w „O mnie”.
+  seeking:
+    label: { pl: Szukam, en: Looking for }
+    text:
+      pl: Pracy w zespole naukowym w laboratorium, gdzie połączę doświadczenie techniczne z chemią i będę blisko eksperymentu, zdobywając wiedzę dziedzinową.
+      en: A role in a research lab team where I can combine my technical background with chemistry and work close to the experiment, building domain expertise.
+    open:
+      pl: >-
+        Jestem bardzo otwarta na nowe wyzwania naukowe. Szukam ciekawych projektów - może jako temat
+        pracy inżynierskiej, może w ramach praktyk. Chętnie dołączę do realnego projektu badawczego, także
+        w dziedzinie, której dopiero się uczę: szybko wchodzę w nowy temat, a potrzebne narzędzia potrafię zbudować sama.
+      en: >-
+        I am very open to new scientific challenges. I am looking for interesting projects - perhaps as an
+        engineering thesis topic, perhaps as an internship. I would gladly join a real research project, even in a
+        field I am only starting to learn: I get into new topics quickly and can build the tools I need myself.
+    write: { pl: "Masz ciekawy projekt? Napisz:", en: "Have an interesting project? Write to me:" }
+    # Formy współpracy - krótkie etykiety pod tekstem.
+    forms:
+      - { pl: temat pracy inżynierskiej, en: engineering thesis topic }
+      - { pl: praktyki i staże, en: internships }
+      - { pl: projekt badawczy w zespole, en: research project in a team }
+      - { pl: ciekawe projekty naukowe, en: interesting science projects }
+  facts:
+    - icon: code
+      label: { pl: Wcześniej, en: Before }
+      value: { pl: "aplikacje web i mobile · gry", en: "web and mobile apps · games" }
+    - icon: flask
+      label: { pl: Teraz, en: Now }
+      value: { pl: analiza danych z MALDI imaging · neuroprzekaźniki w tkance mózgu, en: MALDI imaging data analysis · neurotransmitters in brain tissue }
+    - icon: book
+      label: { pl: Uczę się, en: Learning }
+      value: { pl: chemia organiczna · NMR · proteomika, en: organic chemistry · NMR · proteomics }
+    - icon: chip
+      label: { pl: Po godzinach, en: After hours }
+      value: { pl: elektronika · IoT · CAD, en: electronics · IoT · CAD }
+  path:
+    - when: "2023"
+      icon: code
+      text:
+        pl: Pierwsze gry w Unity i Blenderze, generowanie proceduralne.
+        en: First games in Unity and Blender, procedural generation.
+    - when: "2024"
+      icon: globe
+      text:
+        pl: Aplikacje webowe i mobilne - React, Flask, PostgreSQL, React Native.
+        en: Web and mobile apps - React, Flask, PostgreSQL, React Native.
+    - when: "2024"
+      icon: book
+      text:
+        pl: Start studiów - informatyka medyczna na AGH w Krakowie (trwają).
+        en: Started university - Medical Informatics at AGH University of Krakow (ongoing).
+    - when: "2025"
+      icon: chip
+      text:
+        pl: Mikrokontrolery i czujniki, aplikacje systemowe na macOS, symulacje 3D.
+        en: Microcontrollers and sensors, macOS system apps, 3D simulations.
+    - when: "2026"
+      icon: flask
+      text:
+        pl: Zwrot w stronę nauki - spektrometria mas, NMR, obrazowanie medyczne i narzędzia do nich.
+        en: Turn towards science - mass spectrometry, NMR, medical imaging and tools for them.
+  skills:
+    - name: { pl: Dane i nauka, en: Data & science }
+      items: [Python, NumPy, SciPy, Jupyter, MALDI-MSI, NMR, DICOM]
+    - name: { pl: Aplikacje, en: Apps }
+      items: [Rust, Tauri, Svelte, TypeScript, React, Swift]
+    - name: { pl: Backend, en: Backend }
+      items: [Flask, FastAPI, PostgreSQL, SQLite, Docker, Nginx]
+    - name: { pl: Grafika i gry, en: Graphics & games }
+      items: [C++, OpenGL, Unity, Godot, Unreal, Blender]
+    - name: { pl: Sprzęt, en: Hardware }
+      items: [ESP32, Arduino, MicroPython, I2C, UART, KiCad, SolidWorks]

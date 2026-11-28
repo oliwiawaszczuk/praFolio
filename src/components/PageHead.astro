@@ -1,0 +1,69 @@
+---
+import Icon from "../ui/Icon.astro";
+import type { IconName } from "../ui/icons";
+
+interface Props {
+  icon: IconName;
+  title: string;
+  lead?: string;
+  cat?: string;
+  count?: number;
+}
+const { icon, title, lead, cat = "accent", count } = Astro.props;
+---
+
+<header class="head rise" style={`--cat: var(--${cat === "accent" ? "accent" : `cat-${cat}`})`}>
+  <span class="icon"><Icon name={icon} size={24} /></span>
+  <div>
+    <h1>
+      {title}
+      {count !== undefined && <small class="mono">{count}</small>}
+    </h1>
+    {lead && <p>{lead}</p>}
+  </div>
+</header>
+
+<style>
+  .head {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 28px;
+  }
+  .icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-md);
+    color: var(--cat);
+    background: color-mix(in srgb, var(--cat) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--cat) 30%, transparent);
+  }
+  h1 {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: var(--fs-2xl);
+    line-height: 1.1;
+    color: var(--text-strong);
+    letter-spacing: -0.02em;
+  }
+  h1 small {
+    font-size: var(--fs-md);
+    font-weight: 500;
+    color: var(--text-dim-3);
+  }
+  p {
+    margin-top: 8px;
+    max-width: 64ch;
+    color: var(--text-dim-1);
+  }
+  @media (max-width: 560px) {
+    .icon {
+      width: 42px;
+      height: 42px;
+    }
+  }
+</style>

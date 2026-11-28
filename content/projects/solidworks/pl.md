@@ -1,0 +1,3 @@
+- **modelowanie 3D**: części i złożenia podstawowymi narzędziami SolidWorks,
+- **rysunki techniczne**: dokumentacja 2D z wymiarowaniem i rzutami,
+- nauka od zera, z naciskiem na konwencje projektowania.

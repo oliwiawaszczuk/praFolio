@@ -1,0 +1,3 @@
+- temperatura i wilgotność w czasie rzeczywistym,
+- aktualny czas obok odczytów,
+- własna bitmapa na wyświetlaczu, wysyłana bit po bicie przez I2C.

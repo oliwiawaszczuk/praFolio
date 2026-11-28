@@ -1,0 +1,3 @@
+- siatka heksagonalna z niszczalnymi zasobami (drzewa, skały) i cyklem wzrostu roślin,
+- ścinanie drzew, kopanie, noszenie wody, zbieranie owoców,
+- pełna ścieżka modeli z Blendera do Unity.

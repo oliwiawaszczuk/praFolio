@@ -1,0 +1,124 @@
+---
+import Icon from "../ui/Icon.astro";
+import { getSite, type LogEntry } from "../lib/site";
+import { getProjects } from "../lib/projects";
+import { fmtMonth, href, tr, type Locale } from "../lib/i18n";
+import type { IconName } from "../ui/icons";
+
+interface Props {
+  entries: LogEntry[];
+  locale: Locale;
+}
+const { entries, locale } = Astro.props;
+const site = getSite();
+const projects = await getProjects();
+const ICON: Record<LogEntry["kind"], IconName> = {
+  start: "play",
+  progress: "pulse",
+  learn: "book",
+  ship: "check",
+  idea: "spark",
+};
+const fmtDate = (d: string) => {
+  const [y, m, day] = d.split("-");
+  return day ? `${Number(day)} ${fmtMonth(`${y}-${m}`, locale)}` : fmtMonth(d, locale);
+};
+---
+
+<ol class="log">
+  {
+    entries.map((e, i) => {
+      const p = e.project ? projects.find((x) => x.id === e.project) : undefined;
+      return (
+        <li class="entry rise" style={`--i: ${i}; --k: var(--${e.kind === "ship" ? "ok" : e.kind === "learn" ? "cat-notebook" : e.kind === "start" ? "cat-tools" : "accent"})`}>
+          <span class="dot">
+            <Icon name={ICON[e.kind]} size={14} />
+          </span>
+          <div class="content">
+            <div class="meta mono">
+              <time datetime={e.date}>{fmtDate(e.date)}</time>
+              <span class="kind">{tr(site.logKinds[e.kind], locale)}</span>
+            </div>
+            <p>{tr(e.text, locale)}</p>
+            {p && (
+              <a class="proj mono" href={href(locale, `p/${p.id}`)}>
+                <Icon name="arrowRight" size={14} />
+                {tr(p.data.title, locale)}
+              </a>
+            )}
+          </div>
+        </li>
+      );
+    })
+  }
+</ol>
+
+<style>
+  .log {
+    position: relative;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .log::before {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 12px;
+    bottom: 12px;
+    width: 2px;
+    background: linear-gradient(var(--line-3), var(--line-1));
+  }
+  .entry {
+    position: relative;
+    display: flex;
+    gap: 14px;
+    padding: 10px 0;
+  }
+  .dot {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: var(--k);
+    background: var(--bg-page);
+    border: 2px solid color-mix(in srgb, var(--k) 60%, transparent);
+  }
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding-top: 4px;
+  }
+  .meta {
+    display: flex;
+    gap: 10px;
+    font-size: var(--fs-xs);
+    color: var(--text-dim-3);
+  }
+  .kind {
+    color: var(--k);
+  }
+  p {
+    color: var(--text);
+    font-size: var(--fs-md);
+  }
+  .proj {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 30px;
+    font-size: var(--fs-xs);
+    color: var(--text-dim-1);
+    transition: color var(--t-fast);
+  }
+  .proj:hover {
+    color: var(--accent);
+  }
+</style>

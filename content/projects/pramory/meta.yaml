@@ -1,0 +1,23 @@
+# Metadane projektu. Opis: pl.md / en.md obok. Pliki zdjęć wrzucaj do tego folderu.
+title:
+  pl: "praMory"
+  en: "praMory"
+summary:
+  pl: "Aplikacja mobilna do nauki metodą pałacu pamięci: pokoje, zdjęcia, eksport całego pałacu do ZIP."
+  en: "A mobile app for learning with the memory-palace method: rooms, photos, exporting a whole palace to ZIP."
+category: dev   # research | tools | notebook | dev | hardware
+status: done   # idea | planned | learning | active | paused | done
+start: "2025-12"
+order: 7
+tags: [mobile, learning]
+stack: [React Native, TypeScript, Zustand]
+cover: praMory1.png
+gallery:
+  - praMory1.png
+  - praMory2.png
+  - praMory3.png
+# Linki = „pinezki” na stronie projektu (brak linków = nic się nie pokazuje). kind: code | demo | web | paper | data | video | docs
+links: []
+# links:
+#   - kind: code
+#     url: https://github.com/oliwiawaszczuk/...

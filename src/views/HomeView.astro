@@ -1,0 +1,287 @@
+---
+import ProjectCard from "../components/ProjectCard.astro";
+import ToolShowcase from "../components/ToolShowcase.astro";
+import Icon from "../ui/Icon.astro";
+import { getSite } from "../lib/site";
+import { getProjects } from "../lib/projects";
+import { NAV } from "../lib/nav";
+import { href, plural, tr, type Locale } from "../lib/i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const site = getSite();
+const all = await getProjects();
+const featured = all.filter((p) => p.data.featured).slice(0, 3);
+const tools = all.filter((p) => p.data.category === "tools" && p.data.cover);
+const count = (c: string) => plural(all.filter((p) => p.data.category === c).length, tr(site.ui.projectsCount, locale), locale);
+// Science first: the three doors; earlier work is one line underneath.
+const doors = NAV.filter((n) => n.group === "science");
+const earlier = NAV.filter((n) => n.group === "engineering");
+---
+
+<section class="hero">
+  <div class="hero-text rise">
+    <span class="kicker mono">
+      <i data-anim></i>
+      {tr(site.home.kicker, locale)}
+    </span>
+    <h1>{tr(site.home.title, locale)}</h1>
+    <p class="lead">{tr(site.home.lead, locale)}</p>
+    <div class="cta">
+      <a class="btn primary" href={href(locale, "research")}>
+        <Icon name="flask" size={16} />{tr(site.home.ctaPrimary, locale)}
+      </a>
+      <a class="btn" href={href(locale, "about")}>
+        <Icon name="user" size={16} />{tr(site.home.ctaSecondary, locale)}
+      </a>
+    </div>
+    <a class="open" href={`${href(locale, "about")}#seeking`}>
+      {tr(site.home.open, locale)}
+    </a>
+  </div>
+  <div class="rise" style="--i: 2">
+    <ToolShowcase projects={tools} locale={locale} hint={tr(site.home.showcaseHint, locale)} />
+  </div>
+</section>
+
+{
+  featured.length > 0 && (
+    <section class="block">
+      <h2 class="block-title mono">
+        <Icon name="pulse" size={16} />
+        {tr(site.home.nowTitle, locale)}
+      </h2>
+      <div class="cards">
+        {featured.map((p, i) => (
+          <ProjectCard project={p} locale={locale} index={i} />
+        ))}
+      </div>
+    </section>
+  )
+}
+
+<section class="block">
+  <h2 class="block-title mono">
+    <Icon name="compass" size={16} />
+    {tr(site.home.areasTitle, locale)}
+  </h2>
+  <div class="areas">
+    {
+      doors.map((a, i) => {
+        const sec = site.sections[a.key as keyof typeof site.sections];
+        return (
+          <a class="area rise" href={href(locale, a.path)} style={`--i: ${i}; --cat: var(--cat-${a.category})`}>
+            <span class="area-icon">
+              <Icon name={a.icon} size={22} />
+            </span>
+            <strong>{tr(sec.title, locale)}</strong>
+            <span class="area-lead">{tr(sec.lead, locale)}</span>
+            <span class="area-count mono">{count(a.category!)}</span>
+          </a>
+        );
+      })
+    }
+  </div>
+  <p class="also">
+    {tr(site.home.alsoTitle, locale)}
+    {
+      earlier.map((a) => (
+        <a href={href(locale, a.path)} style={`--cat: var(--cat-${a.category})`}>
+          <Icon name={a.icon} size={15} />
+          {tr(site.sections[a.key as keyof typeof site.sections].title, locale)}
+          <small class="mono">{all.filter((p) => p.data.category === a.category).length}</small>
+        </a>
+      ))
+    }
+  </p>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+    min-height: min(78vh, 680px);
+  }
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .kicker {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    font-size: var(--fs-xs);
+    color: var(--accent);
+    background: var(--accent-a10);
+    border: 1px solid var(--accent-a25);
+    border-radius: 999px;
+  }
+  .kicker i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: blink 1.6s ease-in-out infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0.25;
+    }
+  }
+  h1 {
+    font-size: clamp(2rem, 4.6vw, 3.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--text-strong);
+  }
+  .lead {
+    max-width: 56ch;
+    font-size: 1.05rem;
+    color: var(--text-dim-1);
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .cta .btn {
+    min-height: 46px;
+    padding: 10px 18px;
+  }
+  .open {
+    align-self: flex-start;
+    font-size: var(--fs-sm);
+    color: var(--text-dim-1);
+  }
+  .open:hover {
+    color: var(--text-strong);
+  }
+  .block {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: clamp(40px, 6vw, 72px);
+  }
+  .block-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--text-dim-1);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .block-title :global(svg) {
+    color: var(--accent);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+  }
+  .areas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 10px;
+  }
+  .area {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    overflow: hidden;
+    background: var(--bg-panel);
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius-md);
+    transition:
+      border-color var(--t-med),
+      transform var(--t-med) var(--ease);
+  }
+  .area::after {
+    content: "";
+    position: absolute;
+    right: -30px;
+    top: -30px;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: var(--cat);
+    opacity: 0.07;
+    transition:
+      transform var(--t-med) var(--ease),
+      opacity var(--t-med);
+  }
+  .area:hover {
+    border-color: var(--cat);
+    transform: translateY(-2px);
+  }
+  .area:hover::after {
+    transform: scale(1.6);
+    opacity: 0.12;
+  }
+  .area-icon {
+    color: var(--cat);
+  }
+  .area strong {
+    color: var(--text-strong);
+  }
+  .area-lead {
+    font-size: var(--fs-sm);
+    color: var(--text-dim-2);
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .area-count {
+    margin-top: auto;
+    font-size: var(--fs-xs);
+    color: var(--cat);
+  }
+  .also {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--fs-sm);
+    color: var(--text-dim-2);
+  }
+  .also a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 5px 12px;
+    color: var(--text-dim-1);
+    background: var(--bg-panel);
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    transition:
+      color var(--t-fast),
+      border-color var(--t-fast);
+  }
+  .also a:hover {
+    color: var(--cat);
+    border-color: var(--cat);
+  }
+  .also small {
+    color: var(--text-dim-3);
+  }
+  @media (max-width: 960px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+    }
+  }
+</style>

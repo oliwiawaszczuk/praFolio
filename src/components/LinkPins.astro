@@ -1,0 +1,183 @@
+---
+import Icon from "../ui/Icon.astro";
+import { getSite } from "../lib/site";
+import { tr, type Locale } from "../lib/i18n";
+import type { Project } from "../lib/projects";
+import type { IconName } from "../ui/icons";
+import type { LinkKind } from "../lib/model";
+
+interface Props {
+  project: Project;
+  locale: Locale;
+  /** "full" = address-like pins on the project page, "compact" = small chips on cards. */
+  variant?: "full" | "compact";
+}
+const { project, locale, variant = "full" } = Astro.props;
+const site = getSite();
+const ICON: Record<LinkKind, IconName> = {
+  code: "github",
+  demo: "play",
+  web: "globe",
+  paper: "paper",
+  data: "data",
+  video: "video",
+  docs: "book",
+};
+const address = (url: string) => {
+  const u = new URL(url);
+  return (u.host.replace(/^www\./, "") + u.pathname).replace(/\/$/, "");
+};
+const links = project.data.links.map((l) => ({
+  ...l,
+  icon: l.kind === "code" && !l.url.includes("github.com") ? ("code" as IconName) : ICON[l.kind],
+  name: l.label ? tr(l.label, locale) : tr(site.links[l.kind], locale),
+  address: address(l.url),
+}));
+---
+
+{
+  links.length > 0 &&
+    (variant === "compact" ? (
+      <div class="compact">
+        {links.map((l) => (
+          <a class="mini" href={l.url} target="_blank" rel="noopener" title={l.address}>
+            <Icon name={l.icon} size={14} />
+            {l.name}
+          </a>
+        ))}
+      </div>
+    ) : (
+      <section class="pins" aria-label={tr(site.ui.where, locale)}>
+        <h2 class="pins-title mono">
+          <Icon name="pin" size={15} />
+          {tr(site.ui.where, locale)}
+        </h2>
+        <div class="pins-list">
+          {links.map((l) => (
+            <a class="pin" href={l.url} target="_blank" rel="noopener">
+              <span class="pin-icon">
+                <Icon name={l.icon} size={18} />
+              </span>
+              <span class="pin-text">
+                <small class="mono">{l.name}</small>
+                <span class="mono addr">{l.address}</span>
+              </span>
+              <span class="go">
+                <Icon name="external" size={16} />
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))
+}
+
+<style>
+  .compact {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 30px;
+    padding: 3px 10px;
+    font-family: var(--font-ui);
+    font-size: var(--fs-xs);
+    color: var(--text-dim-1);
+    background: var(--bg-deepest);
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    transition:
+      color var(--t-fast),
+      border-color var(--t-fast);
+  }
+  a.mini:hover {
+    color: var(--accent);
+    border-color: var(--accent-a40);
+  }
+
+  .pins {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .pins-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--text-dim-2);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .pins-title :global(svg) {
+    color: var(--accent);
+  }
+  .pins-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pin {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: var(--bg-deep);
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius-md);
+    transition:
+      border-color var(--t-fast),
+      background var(--t-fast),
+      transform var(--t-fast);
+  }
+  a.pin:hover {
+    border-color: var(--accent-a40);
+    background: var(--accent-a10);
+    transform: translateX(2px);
+  }
+  .pin-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    color: var(--accent);
+    background: var(--accent-a10);
+    border: 1px solid var(--accent-a25);
+  }
+  .pin-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.35;
+  }
+  .pin-text small {
+    font-size: var(--fs-xs);
+    color: var(--text-dim-2);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .addr {
+    font-size: var(--fs-sm);
+    color: var(--text-strong);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .go {
+    margin-left: auto;
+    color: var(--text-dim-3);
+    transition: color var(--t-fast);
+  }
+  a.pin:hover .go {
+    color: var(--accent);
+  }
+</style>

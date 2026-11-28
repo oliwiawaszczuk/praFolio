@@ -1,0 +1,22 @@
+# Metadane projektu. Opis: pl.md / en.md obok. Pliki zdjęć wrzucaj do tego folderu.
+title:
+  pl: "Shadow Hand"
+  en: "Shadow Hand"
+summary:
+  pl: "Rękawica z czujnikiem zgięcia steruje papierową dłonią na serwie - dwa ESP32 rozmawiają przez UART."
+  en: "A flex-sensor glove drives a servo-powered paper hand - two ESP32 boards talking over UART."
+category: hardware   # research | tools | notebook | dev | hardware
+status: done   # idea | planned | learning | active | paused | done
+start: "2026-06"
+order: 1
+tags: [ESP32, UART, sensors, robotics]
+stack: [C, ESP32-C6, LSM9DS1]
+cover: shadowhand1.jpg
+gallery:
+  - shadowhand1.jpg
+  - shadowhand2.jpg
+# Linki = „pinezki” na stronie projektu (brak linków = nic się nie pokazuje). kind: code | demo | web | paper | data | video | docs
+links: []
+# links:
+#   - kind: code
+#     url: https://github.com/oliwiawaszczuk/...

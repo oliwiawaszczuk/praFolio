@@ -1,0 +1,3 @@
+- instant messaging and a friends list,
+- bidirectional communication via Socket.IO,
+- encrypted credentials and persistent chat history.

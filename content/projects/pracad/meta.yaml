@@ -1,0 +1,58 @@
+# Metadane projektu. Opis: pl.md / en.md obok. Pliki zdjęć wrzucaj do tego folderu.
+title:
+  pl: "praCAD"
+  en: "praCAD"
+summary:
+  pl: "Parametryczny CAD pod druk 3D: części z drzewkiem operacji, złożenia ze złączami, rysunki 2D, eksport 3MF/STEP."
+  en: "A parametric CAD for 3D printing: parts with a feature tree, assemblies with joints, 2D drawings, 3MF/STEP export."
+category: tools   # research | tools | notebook | dev | hardware
+status: active   # idea | planned | learning | active | paused | done
+start: "2026-11"
+end: "now"   # RRRR-MM albo now
+order: 5
+tags: [CAD, 3D printing, desktop]
+stack: [Tauri, Rust, Svelte, OpenCASCADE, Three.js]
+cover: screen-mower.jpg
+gallery:
+  - file: screen-mower.jpg
+    caption:
+      pl: "Projekt robota koszącego: złożenie z 21 części w 5 folderach (nadwozie, napęd, koszenie, czujniki, elektronika)."
+      en: "A robotic mower: an assembly of 21 parts in 5 folders (body, drive, cutting, sensors, electronics)."
+  - file: screen-mower-back.jpg
+    caption:
+      pl: "Tył: lampy, panel złączy, przycisk STOP i kopuła anteny RTK."
+      en: "The back: lights, connector panel, STOP button and the RTK antenna dome."
+  - file: screen-mower-xray.jpg
+    caption:
+      pl: "Tryb półprzezroczysty: pod obudową akumulator, płyta główna, silnik noża i tarcza tnąca."
+      en: "X-ray mode: under the shell sit the battery, mainboard, blade motor and cutting disc."
+  - file: screen-mower-under.jpg
+    caption:
+      pl: "Spód: tarcza tnąca, koła napędowe, kółko skrętne i styki ładowania."
+      en: "Underside: cutting disc, drive wheels, caster and charging contacts."
+  - file: screen-blade.jpg
+    caption:
+      pl: "Podzłożenie „Zespół noża”: silnik z żebrowaną obudową, tarcza i ostrza."
+      en: "The “blade unit” sub-assembly: a ribbed motor housing, disc and blades."
+  - file: screen-wheel.jpg
+    caption:
+      pl: "Podzłożenie „Koło napędowe”: felga, opona z bieżnikiem i silnik w piaście."
+      en: "The “drive wheel” sub-assembly: rim, treaded tyre and hub motor."
+  - file: screen-pratof.jpg
+    caption:
+      pl: "praTOF L1: złożenie spektrometru MALDI-TOF z 26 części (komora źródła, rura przelotu, pompy, zasilacz WN 25 kV) z przekrojem i listą części."
+      en: "praTOF L1: an assembly of a MALDI-TOF spectrometer from 26 parts (source chamber, flight tube, pumps, 25 kV HV supply) with a section view and a parts list."
+  - file: screen-chamber.jpg
+    caption:
+      pl: "Komora źródła jonów jako część: historia operacji (wnętrze, porty, okna, otwory M6/M8) i edycja wyciągnięcia portu pompy Ø60 mm."
+      en: "The ion source chamber as a part: the operation history (cavity, ports, windows, M6/M8 holes) and editing the Ø60 mm pump port extrusion."
+  - file: screen-praptak.jpg
+    caption:
+      pl: "Praptak: model Archaeopteryx lithographica z 8 części połączonych przegubami - podstawa, nogi, tułów, ogon, szyja i skrzydła z piórami."
+      en: "Praptak: an Archaeopteryx lithographica model from 8 parts joined with joints - base, legs, body, tail, neck and feathered wings."
+# Linki = „pinezki” na stronie projektu (brak linków = nic się nie pokazuje). kind: code | demo | web | paper | data | video | docs
+links: []
+# links:
+#   - kind: code
+#     url: https://github.com/oliwiawaszczuk/...
+related: [solidworks, praimg]

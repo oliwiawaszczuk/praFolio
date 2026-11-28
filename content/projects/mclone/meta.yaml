@@ -1,0 +1,22 @@
+# Metadane projektu. Opis: pl.md / en.md obok. Pliki zdjęć wrzucaj do tego folderu.
+title:
+  pl: "Mclone"
+  en: "Mclone"
+summary:
+  pl: "Teren wokselowy z szumu Perlina, z niszczeniem i stawianiem bloków."
+  en: "Voxel terrain from Perlin noise, with block breaking and placing."
+category: dev   # research | tools | notebook | dev | hardware
+status: done   # idea | planned | learning | active | paused | done
+start: "2024-07"
+order: 12
+tags: [gamedev, voxel]
+stack: [Unity, C#]
+cover: Mclone1.png
+gallery:
+  - Mclone1.png
+  - Mclone2.png
+# Linki = „pinezki” na stronie projektu (brak linków = nic się nie pokazuje). kind: code | demo | web | paper | data | video | docs
+links: []
+# links:
+#   - kind: code
+#     url: https://github.com/oliwiawaszczuk/...

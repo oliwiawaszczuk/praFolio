@@ -1,0 +1,3 @@
+- odczyt poziomu i stanu ładowania co minutę (IOKit Power Sources),
+- zapis do SQLite i analiza trendów w Pythonie (NumPy, Matplotlib),
+- działa cicho jako usługa launchd.

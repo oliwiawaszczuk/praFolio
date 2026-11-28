@@ -1,0 +1,365 @@
+---
+import { getEntry, render } from "astro:content";
+import Icon from "../ui/Icon.astro";
+import { getSite } from "../lib/site";
+import { href, tr, type Locale } from "../lib/i18n";
+import type { IconName } from "../ui/icons";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const site = getSite();
+const entry = (await getEntry("texts", `about.${locale}`)) ?? (await getEntry("texts", "about.pl"));
+const Content = entry ? (await render(entry)).Content : null;
+const linkIcon = (kind: string): IconName => (kind === "github" ? "github" : kind === "orcid" ? "paper" : "globe");
+---
+
+<div class="top">
+<section class="intro rise">
+  <span class="avatar mono">{site.person.initials}</span>
+  <div>
+    <h1>{site.person.name}</h1>
+    <p class="role mono">{tr(site.person.role, locale)} · {tr(site.person.location, locale)}</p>
+    {
+      site.person.studies && (
+        <p class="studies">
+          <Icon name="book" size={15} />
+          {tr(site.person.studies, locale)}
+        </p>
+      )
+    }
+    <div class="links">
+      {
+        site.person.links.map((l) => (
+          <a class="btn" href={l.url} target="_blank" rel="noopener">
+            <Icon name={linkIcon(l.kind)} size={16} />
+            {tr(l.label, locale)}
+          </a>
+        ))
+      }
+      {
+        site.person.email && (
+          <a class="btn primary" href={`mailto:${site.person.email}`}>
+            <Icon name="mail" size={16} />
+            {tr(site.ui.contact, locale)}
+          </a>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<section id="seeking" class="seeking rise" style="--i: 1">
+  <h2 class="title mono"><Icon name="compass" size={15} />{tr(site.about.seeking.label, locale)}</h2>
+  <p class="seek-text">{tr(site.about.seeking.text, locale)}</p>
+  <p class="seek-open">{tr(site.about.seeking.open, locale)}</p>
+  <div class="seek-forms">
+    {site.about.seeking.forms.map((f) => <span class="chip">{tr(f, locale)}</span>)}
+  </div>
+  {
+    site.person.email && (
+      <p class="seek-mail">
+        <Icon name="mail" size={15} />
+        <span>{tr(site.about.seeking.write, locale)}</span>
+        <a class="email mono" href={`mailto:${site.person.email}`}>
+          {site.person.email}
+        </a>
+      </p>
+    )
+  }
+</section>
+</div>
+
+<div class="facts">
+  {
+    site.about.facts.map((f, i) => (
+      <div class="fact rise" style={`--i: ${i + 1}`}>
+        <Icon name={f.icon as IconName} size={20} />
+        <small class="mono">{tr(f.label, locale)}</small>
+        <strong>{tr(f.value, locale)}</strong>
+      </div>
+    ))
+  }
+</div>
+
+<div class="cols">
+  {
+    Content && (
+      <div class="prose rise" style="--i: 3">
+        <Content />
+      </div>
+    )
+  }
+  <aside class="path rise" style="--i: 4">
+    <h2 class="title mono"><Icon name="timeline" size={15} />{tr(site.ui.pathTitle, locale)}</h2>
+    <ol>
+      {
+        site.about.path.map((s) => (
+          <li>
+            <span class="when mono">{s.when}</span>
+            <span class="pdot">
+              <Icon name={s.icon as IconName} size={14} />
+            </span>
+            <span class="ptext">{tr(s.text, locale)}</span>
+          </li>
+        ))
+      }
+    </ol>
+    <a class="btn log-link" href={href(locale, "log")}>
+      <Icon name="timeline" size={16} />
+      {tr(site.sections.log.title, locale)}
+      <Icon name="arrowRight" size={16} />
+    </a>
+  </aside>
+</div>
+
+<section class="skills">
+  {
+    site.about.skills.map((g, i) => (
+      <div class="skill rise" style={`--i: ${i}`}>
+        <h3 class="mono">{tr(g.name, locale)}</h3>
+        <div class="chips">
+          {g.items.map((s) => (
+            <span class="chip">{s}</span>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</section>
+
+<style>
+  .log-link {
+    align-self: flex-start;
+    margin-top: 14px;
+  }
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 20px 32px;
+    margin-bottom: 28px;
+  }
+  .intro {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .avatar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--accent-ink);
+    background: var(--accent);
+    box-shadow: 0 0 0 8px var(--accent-a15);
+  }
+  h1 {
+    font-size: var(--fs-2xl);
+    line-height: 1.1;
+    color: var(--text-strong);
+    letter-spacing: -0.02em;
+  }
+  .role {
+    margin-top: 6px;
+    font-size: var(--fs-sm);
+    color: var(--text-dim-2);
+  }
+  .studies {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 6px;
+    font-size: var(--fs-sm);
+    color: var(--text-dim-1);
+  }
+  .studies :global(svg) {
+    flex: none;
+    color: var(--accent);
+  }
+  .seeking {
+    padding: 16px 18px 18px;
+    background: var(--bg-panel);
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius-md);
+    scroll-margin-top: 24px;
+  }
+  .seeking .title {
+    margin-bottom: 10px;
+  }
+  .seek-text {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--text-strong);
+  }
+  .seek-open {
+    margin-top: 8px;
+    font-size: var(--fs-sm);
+    color: var(--text-dim-1);
+  }
+  .seek-mail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    font-size: var(--fs-sm);
+    color: var(--text-dim-2);
+    border-top: 1px solid var(--line-1);
+  }
+  .seek-mail :global(svg) {
+    color: var(--accent);
+  }
+  .seek-forms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .email {
+    color: var(--text);
+    user-select: all;
+    overflow-wrap: anywhere;
+  }
+  .email:hover {
+    color: var(--accent);
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+  .fact {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    background: var(--bg-panel);
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius-md);
+  }
+  .fact :global(svg) {
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .fact small {
+    font-size: var(--fs-xs);
+    color: var(--text-dim-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .fact strong {
+    font-size: var(--fs-md);
+    color: var(--text-strong);
+    font-weight: 600;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 40px;
+    align-items: start;
+  }
+  .title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--text-dim-2);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .title :global(svg) {
+    color: var(--accent);
+  }
+  .path ol {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .path li {
+    display: grid;
+    grid-template-columns: 42px 28px 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+  .when {
+    padding-top: 4px;
+    font-size: var(--fs-xs);
+    color: var(--accent);
+  }
+  .pdot {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    color: var(--text-dim-1);
+    border: 1px solid var(--line-3);
+  }
+  .ptext {
+    font-size: var(--fs-sm);
+    color: var(--text-dim-1);
+  }
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .skill {
+    padding: 14px 16px;
+    background: var(--bg-panel);
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius-md);
+  }
+  .skill h3 {
+    margin-bottom: 10px;
+    font-size: var(--fs-xs);
+    color: var(--text-dim-2);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  @media (max-width: 1180px) {
+    .top {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 1000px) {
+    .cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 560px) {
+    .intro {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .avatar {
+      width: 72px;
+      height: 72px;
+      font-size: 1.3rem;
+    }
+  }
+</style>

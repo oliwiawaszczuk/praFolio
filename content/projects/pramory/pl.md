@@ -1,0 +1,4 @@
+- pałac z wieloma pokojami i rzeczami do zapamiętania,
+- zdjęcia z galerii przypięte do pokoi,
+- eksport i import całego pałacu jako ZIP,
+- stan w Zustand z trwałym zapisem.

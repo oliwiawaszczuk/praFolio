@@ -1,0 +1,3 @@
+- joystick steruje ruchem pojazdu na żywo,
+- kod w MicroPythonie, uruchamiany bezpośrednio na mikrokontrolerze,
+- pierwsze kroki w komunikacji sprzęt-oprogramowanie.

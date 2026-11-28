@@ -1,0 +1,3 @@
+- **3D modelling**: parts and assemblies with core SolidWorks tools,
+- **technical drawings**: 2D documentation with dimensions and views,
+- learning from scratch, focused on design conventions.

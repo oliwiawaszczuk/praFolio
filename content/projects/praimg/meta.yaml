@@ -1,0 +1,47 @@
+# Metadane projektu. Opis: pl.md / en.md obok. Pliki zdjęć wrzucaj do tego folderu.
+title:
+  pl: "praIMG"
+  en: "praIMG"
+summary:
+  pl: "Analiza obrazów (głównie medycznych) w grafie node'ów - funkcje jak w ImageJ/Fiji, wtyczki z hot reloadem."
+  en: "Image analysis (mostly medical) in a node graph - ImageJ/Fiji-style functions, hot-reloaded plugins."
+category: tools   # research | tools | notebook | dev | hardware
+status: active   # idea | planned | learning | active | paused | done
+start: "2026-10"
+end: "now"   # RRRR-MM albo now
+order: 3
+tags: [image analysis, node graph, desktop]
+stack: [Tauri, Svelte, Python, FastAPI, NumPy]
+widget: nodegraph   # msi | nmr | isotopes | nodegraph | terminal | latex
+cover: screen-pigeon-filters.jpg
+gallery:
+  - file: screen-pigeon-filters.jpg
+    caption:
+      pl: "Jedno zdjęcie, wiele gałęzi: skala szarości, Gauss, krawędzie Sobela z paletą, kanały RGB, Multi-Otsu i widmo FFT."
+      en: "One photo, many branches: greyscale, Gauss, Sobel edges with a LUT, RGB channels, Multi-Otsu and an FFT spectrum."
+  - file: screen-pigeon-windows.jpg
+    caption:
+      pl: "Liczenie okien: próg Otsu (ciemne obiekty) → domknięcie → etykiety → filtr pola i okrągłości → tabela pomiarów. Litera A też przeszła filtr."
+      en: "Counting windows: Otsu threshold (dark objects) → closing → labels → area and roundness filter → measurement table. The letter A slipped through too."
+  - file: screen-graph.jpg
+    caption:
+      pl: "Liczenie jąder na syntetycznym obrazie fluorescencyjnym: tło → Gauss → Otsu → watershed → pomiary."
+      en: "Counting nuclei on a synthetic fluorescence image: background → Gauss → Otsu → watershed → measurements."
+  - file: screen-background.jpg
+    caption:
+      pl: "Usuwanie tła ze wzoru strukturalnego (etanol i eter dimetylowy): obraz z przezroczystością, maska i podgląd tego, co usunięto."
+      en: "Background removal on a structural formula (ethanol and dimethyl ether): an image with transparency, the mask and a preview of what was removed."
+  - file: screen-docs.jpg
+    caption:
+      pl: "Wbudowana, edytowalna dokumentacja: poradniki, opis każdego node'a i strona o pisaniu własnych node'ów w Pythonie."
+      en: "Built-in, editable documentation: guides, a page for every node and a page on writing your own nodes in Python."
+  - file: screen-plugins.jpg
+    caption:
+      pl: "Ustawienia i własne node'y: plik .py w folderze pluginów staje się nowym node'em, przeładowanym po zapisie."
+      en: "Settings and custom nodes: a .py file in the plugins folder becomes a new node, reloaded on save."
+# Linki = „pinezki” na stronie projektu (brak linków = nic się nie pokazuje). kind: code | demo | web | paper | data | video | docs
+links: []
+# links:
+#   - kind: code
+#     url: https://github.com/oliwiawaszczuk/...
+related: [pratrd, praszczur-app]

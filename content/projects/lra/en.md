@@ -1,0 +1,4 @@
+- registration, login, token refresh and session validation,
+- bcrypt password hashing, token revocation,
+- standardised responses ready for a front end,
+- Postman-tested, runs in Docker.

@@ -1,0 +1,18 @@
+# Metadane projektu. Opis: pl.md / en.md obok. Pliki zdjęć wrzucaj do tego folderu.
+title:
+  pl: "praSym"
+  en: "praSym"
+summary:
+  pl: "Symulacja układu planetarnego 3D w LWJGL/OpenGL - orbity, hierarchia Słońce-Ziemia-Księżyc."
+  en: "A 3D planetary simulation in LWJGL/OpenGL - orbits and a Sun-Earth-Moon hierarchy."
+category: dev   # research | tools | notebook | dev | hardware
+status: done   # idea | planned | learning | active | paused | done
+start: "2025-09"
+order: 2
+tags: [simulation, 3D, physics]
+stack: [Java, LWJGL, OpenGL]
+# Linki = „pinezki” na stronie projektu (brak linków = nic się nie pokazuje). kind: code | demo | web | paper | data | video | docs
+links: []
+# links:
+#   - kind: code
+#     url: https://github.com/oliwiawaszczuk/...

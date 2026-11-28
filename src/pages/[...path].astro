@@ -1,0 +1,63 @@
+---
+import type { GetStaticPaths } from "astro";
+import AppShell from "../layouts/AppShell.astro";
+import HomeView from "../views/HomeView.astro";
+import ListView from "../views/ListView.astro";
+import ProjectView from "../views/ProjectView.astro";
+import LogView from "../views/LogView.astro";
+import AboutView from "../views/AboutView.astro";
+import { getProjects, type Project } from "../lib/projects";
+import { getSite } from "../lib/site";
+import { NAV, sectionOf, type NavItem } from "../lib/nav";
+import { LOCALES, tr, type Locale } from "../lib/i18n";
+import type { Category } from "../lib/model";
+
+type Props = {
+  locale: Locale;
+  path: string;
+  view: "home" | "list" | "project" | "log" | "about";
+  category?: Category;
+  project?: Project;
+};
+
+// One router for every page: Polish at the root, English under /en.
+export const getStaticPaths = (async () => {
+  const projects = await getProjects();
+  return LOCALES.flatMap((locale) => {
+    const pages: { path: string; props: Omit<Props, "locale" | "path"> }[] = [
+      ...NAV.map((n) => ({
+        path: n.path,
+        props: {
+          view: (n.category ? "list" : n.key === "home" ? "home" : n.key) as Props["view"],
+          category: n.category,
+        },
+      })),
+      ...projects.map((p) => ({ path: `p/${p.id}`, props: { view: "project" as const, project: p } })),
+    ];
+    return pages.map(({ path, props }) => ({
+      params: { path: [locale === "pl" ? "" : "en", path].filter(Boolean).join("/") || undefined },
+      props: { ...props, locale, path },
+    }));
+  });
+}) satisfies GetStaticPaths;
+
+const { locale, path, view, category, project } = Astro.props as Props;
+const site = getSite();
+const active: NavItem["key"] =
+  view === "home" ? "home" : view === "project" ? sectionOf(project!.data.category).key : category ? sectionOf(category).key : (view as NavItem["key"]);
+const title =
+  view === "home"
+    ? undefined
+    : view === "project"
+      ? tr(project!.data.title, locale)
+      : tr(site.sections[active as keyof typeof site.sections].title, locale);
+const description = view === "project" ? tr(project!.data.summary, locale) : view === "home" ? undefined : tr(site.sections[active as keyof typeof site.sections].lead, locale);
+---
+
+<AppShell locale={locale} path={path} active={active} title={title} description={description}>
+  {view === "home" && <HomeView locale={locale} />}
+  {view === "list" && <ListView locale={locale} category={category!} />}
+  {view === "project" && <ProjectView locale={locale} project={project!} />}
+  {view === "log" && <LogView locale={locale} />}
+  {view === "about" && <AboutView locale={locale} />}
+</AppShell>

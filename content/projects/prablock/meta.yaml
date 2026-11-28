@@ -1,0 +1,22 @@
+# Metadane projektu. Opis: pl.md / en.md obok. Pliki zdjęć wrzucaj do tego folderu.
+title:
+  pl: "praBlock"
+  en: "praBlock"
+summary:
+  pl: "Mobilna gra logiczna z układaniem bloków i czyszczeniem linii, zapis stanu w JSON."
+  en: "A mobile block-placing puzzle with line clearing, game state saved as JSON."
+category: dev   # research | tools | notebook | dev | hardware
+status: done   # idea | planned | learning | active | paused | done
+start: "2024-08"
+order: 14
+tags: [gamedev, mobile]
+stack: [Godot]
+cover: praBlock1.png
+gallery:
+  - praBlock1.png
+  - praBlock2.png
+# Linki = „pinezki” na stronie projektu (brak linków = nic się nie pokazuje). kind: code | demo | web | paper | data | video | docs
+links: []
+# links:
+#   - kind: code
+#     url: https://github.com/oliwiawaszczuk/...

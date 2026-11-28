@@ -1,0 +1,25 @@
+# Metadane projektu. Opis: pl.md / en.md obok. Pliki zdjęć wrzucaj do tego folderu.
+title:
+  pl: "OrderFlow"
+  en: "OrderFlow"
+summary:
+  pl: "Aplikacja mobilna wierna projektowi z Figmy co do piksela, z obsługą API i błędów."
+  en: "A pixel-perfect mobile app from Figma designs, with API integration and error handling."
+category: dev   # research | tools | notebook | dev | hardware
+status: done   # idea | planned | learning | active | paused | done
+start: "2024-11"
+order: 8
+tags: [mobile, UI]
+stack: [React Native, Zustand, Tailwind]
+cover: OrderFlow1.png
+gallery:
+  - OrderFlow1.png
+  - OrderFlow2.png
+  - OrderFlow3.png
+  - OrderFlow4.png
+  - OrderFlow5.png
+# Linki = „pinezki” na stronie projektu (brak linków = nic się nie pokazuje). kind: code | demo | web | paper | data | video | docs
+links: []
+# links:
+#   - kind: code
+#     url: https://github.com/oliwiawaszczuk/...

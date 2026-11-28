@@ -1,0 +1,31 @@
+# Metadane projektu. Opis: pl.md / en.md obok. Pliki zdjęć wrzucaj do tego folderu.
+title:
+  pl: "praftCMD"
+  en: "praftCMD"
+summary:
+  pl: "Terminal z workspace'ami: zakładki, panele, zapisane komendy, podgląd gita, Docker i procesy w jednym oknie."
+  en: "A terminal with workspaces: tabs, panes, saved commands, git preview, Docker and processes in one window."
+category: tools   # research | tools | notebook | dev | hardware
+status: active   # idea | planned | learning | active | paused | done
+start: "2026-10"
+end: "now"   # RRRR-MM albo now
+order: 4
+tags: [terminal, developer tools, macOS]
+stack: [Tauri, Rust, Svelte]
+widget: terminal   # msi | nmr | isotopes | nodegraph | terminal | latex
+cover: screen-git.jpg
+gallery:
+  - file: screen-git.jpg
+    caption:
+      pl: "Dwa panele z blokami komend i panel Git z historią."
+      en: "Two panes with command blocks and the Git panel with history."
+  - file: screen-split.jpg
+    caption:
+      pl: "Bloki komend: każda komenda z katalogiem, gałęzią, czasem i statusem."
+      en: "Command blocks: each command with its folder, branch, duration and status."
+# Linki = „pinezki” na stronie projektu (brak linków = nic się nie pokazuje). kind: code | demo | web | paper | data | video | docs
+links: []
+# links:
+#   - kind: code
+#     url: https://github.com/oliwiawaszczuk/...
+related: [praszczur-app]

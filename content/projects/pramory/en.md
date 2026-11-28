@@ -1,0 +1,4 @@
+- a palace with many rooms and things to remember,
+- gallery photos attached to rooms,
+- export and import of a whole palace as ZIP,
+- Zustand state with persistent storage.

@@ -1,0 +1,30 @@
+# Metadane projektu. Opis: pl.md / en.md obok. Pliki zdjęć wrzucaj do tego folderu.
+title:
+  pl: "Projekty w SolidWorks"
+  en: "SolidWorks projects"
+summary:
+  pl: "Pierwsze kroki w CAD: części, złożenia i rysunki techniczne zgodne z normami."
+  en: "First steps in CAD: parts, assemblies and standards-compliant technical drawings."
+category: hardware   # research | tools | notebook | dev | hardware
+status: done   # idea | planned | learning | active | paused | done
+start: "2026-07"
+order: 6
+tags: [CAD, mechanics]
+stack: [SolidWorks]
+cover: sw1.png
+gallery:
+  - sw1.png
+  - sw2.png
+  - sw3.png
+  - sw4.png
+  - sw5.png
+  - sw6.png
+  - sw7.png
+  - sw8.png
+  - sw9.png
+  - sw10.png
+# Linki = „pinezki” na stronie projektu (brak linków = nic się nie pokazuje). kind: code | demo | web | paper | data | video | docs
+links: []
+# links:
+#   - kind: code
+#     url: https://github.com/oliwiawaszczuk/...

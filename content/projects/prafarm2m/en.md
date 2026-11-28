@@ -1,0 +1,3 @@
+- hover-to-inspect plot status: crop and hydration,
+- field expansion, planting, watering,
+- visual growth stages and soil states.

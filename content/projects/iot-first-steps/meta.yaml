@@ -1,0 +1,25 @@
+# Metadane projektu. Opis: pl.md / en.md obok. Pliki zdjęć wrzucaj do tego folderu.
+title:
+  pl: "Pierwsze kroki w IoT"
+  en: "First steps into IoT"
+summary:
+  pl: "Seria eksperymentów: odczyt temperatury, sygnał EKG, I2C z zegarem RTC i filtr RC."
+  en: "A series of experiments: temperature readout, an ECG signal, I2C with an RTC and an RC filter."
+category: hardware   # research | tools | notebook | dev | hardware
+status: done   # idea | planned | learning | active | paused | done
+start: "2025-08"
+order: 5
+tags: [Arduino, ECG, I2C, signals]
+stack: [C++, MicroPython]
+cover: ecg1.jpg
+gallery:
+  - ecg1.jpg
+  - em1.jpg
+  - em2.jpg
+  - em3.jpg
+  - em5.jpg
+# Linki = „pinezki” na stronie projektu (brak linków = nic się nie pokazuje). kind: code | demo | web | paper | data | video | docs
+links: []
+# links:
+#   - kind: code
+#     url: https://github.com/oliwiawaszczuk/...

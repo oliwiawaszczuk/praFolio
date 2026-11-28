@@ -1,0 +1,27 @@
+# Metadane projektu. Opis: pl.md / en.md obok. Pliki zdjęć wrzucaj do tego folderu.
+title:
+  pl: "Strona LYMAD"
+  en: "LYMAD website"
+summary:
+  pl: "Full-stack: React na froncie, Flask i PostgreSQL na backendzie, bezpieczne logowanie z JWT w ciasteczkach HTTP-only."
+  en: "Full-stack: React front end, Flask and PostgreSQL back end, secure login with JWT in HTTP-only cookies."
+category: dev   # research | tools | notebook | dev | hardware
+status: done   # idea | planned | learning | active | paused | done
+start: "2025-05"
+end: "2025-08"   # RRRR-MM albo now
+order: 4
+tags: [web, full-stack, auth]
+stack: [React, Next.js, TypeScript, Flask, PostgreSQL, Nginx]
+cover: Lymad-website-1.png
+gallery:
+  - Lymad-website-1.png
+  - Lymad-website-2.png
+  - Lymad-website-3.png
+  - Lymad-website-4.png
+  - Lymad-website-5.png
+  - Lymad-website-6.png
+# Linki = „pinezki” na stronie projektu (brak linków = nic się nie pokazuje). kind: code | demo | web | paper | data | video | docs
+links: []
+# links:
+#   - kind: code
+#     url: https://github.com/oliwiawaszczuk/...

@@ -1,0 +1,3 @@
+- łączenie takich samych przedmiotów metodą przeciągnij-i-upuść,
+- questy z nagrodami,
+- przepisy jako ScriptableObjects.

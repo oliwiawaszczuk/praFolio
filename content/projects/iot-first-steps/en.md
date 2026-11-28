@@ -1,0 +1,4 @@
+- bit-banged temperature readout and a basic **ECG signal** acquisition,
+- first I2C: an RTC module and time display on button press,
+- an **RC filter** for signal conditioning,
+- a kit of resistors, sensors and modules for quick prototyping.

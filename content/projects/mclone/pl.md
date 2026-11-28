@@ -1,0 +1,2 @@
+- teren z szumu Perlina sterowany częstotliwością, ziarnem i amplitudą,
+- stawianie i usuwanie bloków z paskiem ekwipunku.

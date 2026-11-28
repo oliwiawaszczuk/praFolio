@@ -1,0 +1,3 @@
+- własne siatki: kule, prostopadłościany i linie orbit,
+- renderowanie w czasie rzeczywistym z cieniowaniem,
+- prosta fizyka ruchu orbitalnego i układy hierarchiczne.

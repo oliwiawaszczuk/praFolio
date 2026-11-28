@@ -1,0 +1,4 @@
+- responsywny, modułowy interfejs w React i Tailwind,
+- logowanie, rejestracja i auto-logowanie przez ciasteczka HTTP-only i JWT,
+- backend w Pythonie z PostgreSQL, wdrożenie za Nginx,
+- baza pod kolejne, skalowalne systemy webowe.

@@ -1,0 +1,4 @@
+- rejestracja, logowanie, odświeżanie i walidacja sesji,
+- hasła hashowane bcryptem, unieważnianie tokenów,
+- ujednolicone odpowiedzi, gotowe do podpięcia frontu,
+- testy w Postmanie, uruchamianie w Dockerze.

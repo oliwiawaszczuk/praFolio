@@ -1,0 +1,244 @@
+---
+import PageHead from "../components/PageHead.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import Icon from "../ui/Icon.astro";
+import { getSite } from "../lib/site";
+import { getProjects } from "../lib/projects";
+import { sectionOf } from "../lib/nav";
+import { tr, type Locale } from "../lib/i18n";
+import { STATUSES, type Category } from "../lib/model";
+
+interface Props {
+  locale: Locale;
+  category: Category;
+}
+const { locale, category } = Astro.props;
+const site = getSite();
+const projects = await getProjects(category);
+const nav = sectionOf(category);
+const sec = site.sections[nav.key as keyof typeof site.sections];
+
+const statuses = STATUSES.filter((s) => projects.some((p) => p.data.status === s));
+const tagCount = new Map<string, number>();
+for (const p of projects) for (const t of p.data.tags) tagCount.set(t, (tagCount.get(t) ?? 0) + 1);
+const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([t]) => t);
+// Filters only where a list is long enough to need them.
+const showFilters = projects.length > 6;
+---
+
+<PageHead icon={nav.icon} title={tr(sec.title, locale)} lead={tr(sec.lead, locale)} cat={category} count={projects.length} />
+
+{
+  showFilters && (
+    <div class="filters rise" style="--i: 1" data-filters>
+      <label class="search">
+        <Icon name="search" size={16} />
+        <input type="search" placeholder={tr(site.ui.search, locale)} data-search-input />
+      </label>
+      <div class="chips" role="group" aria-label={tr(site.ui.status, locale)}>
+        <button type="button" class="fchip" aria-pressed="true" data-status-btn="">
+          {tr(site.ui.all, locale)}
+        </button>
+        {statuses.map((s) => (
+          <button type="button" class="fchip" aria-pressed="false" data-status-btn={s} style={`--st: var(--st-${s})`}>
+            <i />
+            {tr(site.status[s], locale)}
+          </button>
+        ))}
+      </div>
+      {tags.length > 1 && (
+        <div class="chips tags" role="group" aria-label={tr(site.ui.tags, locale)}>
+          {tags.map((t) => (
+            <button type="button" class="fchip tag" aria-pressed="false" data-tag-btn={t}>
+              #{t}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+<div class="grid" data-grid>
+  {projects.map((p, i) => <ProjectCard project={p} locale={locale} index={i + 2} />)}
+  {
+    category === "hardware" && (
+      <div class="slot rise" style={`--i: ${projects.length + 2}`}>
+        <Icon name="cpu" size={28} />
+        <span class="mono">{tr(site.ui.plannedSlot, locale)}</span>
+      </div>
+    )
+  }
+</div>
+
+<div class="empty" data-empty hidden>
+  <p class="mono">{tr(site.ui.empty, locale)}</p>
+  <button class="btn" type="button" data-clear><Icon name="refresh" size={16} />{tr(site.ui.clearFilters, locale)}</button>
+</div>
+
+<script>
+  function initFilters() {
+    const root = document.querySelector<HTMLElement>("[data-filters]");
+    if (!root) return;
+    const cards = [...document.querySelectorAll<HTMLElement>("[data-card]")];
+    const input = root.querySelector<HTMLInputElement>("[data-search-input]")!;
+    const statusBtns = [...root.querySelectorAll<HTMLButtonElement>("[data-status-btn]")];
+    const tagBtns = [...root.querySelectorAll<HTMLButtonElement>("[data-tag-btn]")];
+    const empty = document.querySelector<HTMLElement>("[data-empty]")!;
+    let status = "";
+    const activeTags = new Set<string>();
+
+    const apply = () => {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      for (const c of cards) {
+        const ok =
+          (!status || c.dataset.status === status) &&
+          (!q || (c.dataset.search ?? "").includes(q)) &&
+          [...activeTags].every((t) => (c.dataset.tags ?? "").split("|").includes(t));
+        c.hidden = !ok;
+        if (ok) shown++;
+      }
+      empty.hidden = shown > 0;
+      statusBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.statusBtn === status)));
+      tagBtns.forEach((b) => b.setAttribute("aria-pressed", String(activeTags.has(b.dataset.tagBtn!))));
+    };
+    statusBtns.forEach((b) =>
+      b.addEventListener("click", () => {
+        status = b.dataset.statusBtn ?? "";
+        apply();
+      }),
+    );
+    tagBtns.forEach((b) =>
+      b.addEventListener("click", () => {
+        const t = b.dataset.tagBtn!;
+        if (activeTags.has(t)) activeTags.delete(t);
+        else activeTags.add(t);
+        apply();
+      }),
+    );
+    input.addEventListener("input", apply);
+    document.querySelector("[data-clear]")?.addEventListener("click", () => {
+      status = "";
+      activeTags.clear();
+      input.value = "";
+      apply();
+    });
+  }
+  document.addEventListener("astro:page-load", initFilters);
+</script>
+
+<style>
+  .filters {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 420px;
+    min-height: 42px;
+    padding: 0 12px;
+    color: var(--text-dim-3);
+    background: var(--bg-deep);
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius-md);
+    transition: border-color var(--t-fast);
+  }
+  .search:focus-within {
+    border-color: var(--accent-a40);
+  }
+  .search input {
+    flex: 1;
+    min-width: 0;
+    background: none;
+    border: 0;
+    outline: none;
+    font-family: var(--font-ui);
+    font-size: var(--fs-sm);
+    color: var(--text);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .fchip {
+    --st: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 4px 12px;
+    font-family: var(--font-ui);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--text-dim-1);
+    background: var(--bg-deep);
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    cursor: pointer;
+    transition:
+      background var(--t-fast),
+      color var(--t-fast),
+      border-color var(--t-fast);
+  }
+  .fchip i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--st);
+  }
+  .fchip:hover {
+    color: var(--text-strong);
+    border-color: var(--line-3);
+  }
+  .fchip[aria-pressed="true"] {
+    color: var(--accent-ink);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .fchip[aria-pressed="true"] i {
+    background: var(--accent-ink);
+  }
+  .tag {
+    font-weight: 500;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+    gap: 16px;
+  }
+  .slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 260px;
+    padding: 24px;
+    font-size: var(--fs-sm);
+    color: var(--text-dim-3);
+    border: 2px dashed var(--line-2);
+    border-radius: var(--radius-lg);
+    text-align: center;
+  }
+  .slot :global(svg) {
+    color: var(--cat-hardware);
+    opacity: 0.6;
+  }
+  .empty {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 24px 0;
+    color: var(--text-dim-2);
+  }
+  .empty[hidden] {
+    display: none;
+  }
+</style>

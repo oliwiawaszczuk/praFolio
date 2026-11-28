@@ -1,0 +1,22 @@
+# Metadane projektu. Opis: pl.md / en.md obok. Pliki zdjęć wrzucaj do tego folderu.
+title:
+  pl: "Generator terenu w Unreal"
+  en: "Unreal terrain generator"
+summary:
+  pl: "Pierwszy projekt w Unreal Engine: teren z sześcianów generowany Blueprintami."
+  en: "My first Unreal Engine project: cube-based terrain generated with Blueprints."
+category: dev   # research | tools | notebook | dev | hardware
+status: done   # idea | planned | learning | active | paused | done
+start: "2024-10"
+order: 16
+tags: [gamedev, procedural]
+stack: [Unreal Engine, Blueprints]
+cover: GardenMother1.png
+gallery:
+  - GardenMother1.png
+  - GardenMother2.png
+# Linki = „pinezki” na stronie projektu (brak linków = nic się nie pokazuje). kind: code | demo | web | paper | data | video | docs
+links: []
+# links:
+#   - kind: code
+#     url: https://github.com/oliwiawaszczuk/...

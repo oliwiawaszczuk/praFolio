@@ -1,0 +1,588 @@
+---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
+import "../ui/global.css";
+import { ClientRouter } from "astro:transitions";
+import Icon from "../ui/Icon.astro";
+import { MENU, NAV, TABBAR, type NavItem } from "../lib/nav";
+import { getSite } from "../lib/site";
+import { getProjects } from "../lib/projects";
+import { href, tr, type Locale } from "../lib/i18n";
+import type { IconName } from "../ui/icons";
+
+interface Props {
+  locale: Locale;
+  /** Current path without the locale prefix, e.g. "research" or "p/praszczur-msi". */
+  path: string;
+  /** Nav key to highlight. */
+  active: NavItem["key"];
+  title?: string;
+  description?: string;
+}
+const { locale, path, active, title, description } = Astro.props;
+const site = getSite();
+const projects = await getProjects();
+const count = (item: NavItem) =>
+  item.category ? projects.filter((p) => p.data.category === item.category).length : undefined;
+const label = (item: NavItem) => (item.key === "home" ? "Start" : tr(site.sections[item.key].title, locale));
+const shortLabel = (item: NavItem) => (item.key === "home" ? "Start" : tr(site.sections[item.key].short, locale));
+const groups = (["science", "engineering", "me"] as const).map((g) => ({
+  key: g,
+  title: tr(site.navGroups[g], locale),
+  items: MENU.filter((n) => n.group === g),
+}));
+const home = NAV[0];
+const tabItems = NAV.filter((n) => TABBAR.includes(n.key));
+const moreItems = MENU.filter((n) => !TABBAR.includes(n.key));
+const moreActive = moreItems.some((n) => n.key === active);
+
+const pageTitle = title ? `${title} · ${site.person.name}` : `${site.person.name} · ${tr(site.person.role, locale)}`;
+const pageDesc = description ?? tr(site.home.lead, locale);
+const other: Locale = locale === "pl" ? "en" : "pl";
+const linkIcon = (kind: string): IconName => (kind === "github" ? "github" : kind === "orcid" ? "paper" : "globe");
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1b1b1b" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={locale === "pl" ? "pl_PL" : "en_US"} />
+    <link rel="alternate" hreflang="pl" href={new URL(href("pl", path), Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(href("en", path), Astro.site)} />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <ClientRouter />
+  </head>
+  <body>
+    <aside class="sidebar" aria-label="Nawigacja">
+      <a class="brand" href={href(locale)}>
+        <span class="avatar mono">{site.person.initials}</span>
+        <span class="brand-text">
+          <strong>{site.person.name}</strong>
+          <small>{tr(site.person.role, locale)}</small>
+        </span>
+      </a>
+
+      <nav class="nav">
+        <a class="nav-item" href={href(locale, home.path)} aria-current={active === "home" ? "page" : undefined}>
+          <Icon name={home.icon} /><span>{label(home)}</span>
+        </a>
+        {
+          groups.map((g) => (
+            <div class="nav-group">
+              <div class="nav-title mono">{g.title}</div>
+              {g.items.map((item) => (
+                <a
+                  class="nav-item"
+                  href={href(locale, item.path)}
+                  aria-current={active === item.key ? "page" : undefined}
+                  style={item.category ? `--cat: var(--cat-${item.category})` : undefined}
+                >
+                  <Icon name={item.icon} />
+                  <span>{label(item)}</span>
+                  {count(item) !== undefined && <em class="count mono">{count(item)}</em>}
+                </a>
+              ))}
+            </div>
+          ))
+        }
+      </nav>
+
+      <div class="side-foot">
+        <div class="lang seg" role="group" aria-label={tr(site.ui.language, locale)}>
+          <a href={href("pl", path)} aria-pressed={locale === "pl" ? "true" : "false"} hreflang="pl">PL</a>
+          <a href={href("en", path)} aria-pressed={locale === "en" ? "true" : "false"} hreflang="en">EN</a>
+        </div>
+        <div class="person-links">
+          {
+            site.person.links.map((l) => (
+              <a class="icon-link" href={l.url} target="_blank" rel="noopener" title={tr(l.label, locale)}>
+                <Icon name={linkIcon(l.kind)} />
+                <span class="sr-only">{tr(l.label, locale)}</span>
+              </a>
+            ))
+          }
+          {
+            site.person.email && (
+              <a class="icon-link" href={`mailto:${site.person.email}`} title={tr(site.ui.contact, locale)}>
+                <Icon name="mail" />
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </aside>
+
+    <header class="topbar">
+      <a class="brand" href={href(locale)}>
+        <span class="avatar mono">{site.person.initials}</span>
+        <strong>{site.person.name}</strong>
+      </a>
+      <a class="lang-pill mono" href={href(other, path)} hreflang={other}>
+        <Icon name="translate" size={16} />{other.toUpperCase()}
+      </a>
+    </header>
+
+    <main class="main" transition:animate="fade">
+      <slot />
+      <footer class="footer mono">
+        <span>© {new Date().getFullYear()} {site.person.name}</span>
+        <span>{tr(site.ui.footer, locale)}</span>
+      </footer>
+    </main>
+
+    <nav class="tabbar" aria-label="Nawigacja">
+      {
+        tabItems.map((item) => (
+          <a class="tab" href={href(locale, item.path)} aria-current={active === item.key ? "page" : undefined}>
+            <Icon name={item.icon} size={22} />
+            <span>{shortLabel(item)}</span>
+          </a>
+        ))
+      }
+      <button class="tab" type="button" data-more-open aria-current={moreActive ? "page" : undefined} aria-expanded="false">
+        <Icon name="more" size={22} />
+        <span>{tr(site.ui.menu, locale)}</span>
+      </button>
+    </nav>
+
+    <div class="sheet" data-sheet hidden>
+      <button class="sheet-backdrop" type="button" data-more-close aria-label={tr(site.ui.close, locale)}></button>
+      <div class="sheet-panel" role="dialog" aria-modal="true" aria-label={tr(site.ui.menu, locale)}>
+        <div class="sheet-head">
+          <span class="mono">{tr(site.ui.menu, locale)}</span>
+          <button class="btn ghost" type="button" data-more-close>
+            <Icon name="close" size={16} />{tr(site.ui.close, locale)}
+          </button>
+        </div>
+        <div class="sheet-grid">
+          {
+            moreItems.map((item) => (
+              <a
+                class="sheet-item"
+                href={href(locale, item.path)}
+                aria-current={active === item.key ? "page" : undefined}
+                style={item.category ? `--cat: var(--cat-${item.category})` : undefined}
+              >
+                <Icon name={item.icon} size={22} />
+                <span>{label(item)}</span>
+                {count(item) !== undefined && <em class="count mono">{count(item)}</em>}
+              </a>
+            ))
+          }
+        </div>
+        <div class="sheet-foot">
+          <div class="lang seg" role="group" aria-label={tr(site.ui.language, locale)}>
+            <a href={href("pl", path)} aria-pressed={locale === "pl" ? "true" : "false"}>PL</a>
+            <a href={href("en", path)} aria-pressed={locale === "en" ? "true" : "false"}>EN</a>
+          </div>
+          <div class="person-links">
+            {
+              site.person.links.map((l) => (
+                <a class="icon-link" href={l.url} target="_blank" rel="noopener" title={tr(l.label, locale)}>
+                  <Icon name={linkIcon(l.kind)} />
+                  <span class="sr-only">{tr(l.label, locale)}</span>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Pause infinite animations off-screen; open/close the mobile "More" sheet.
+      function init() {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) e.target.classList.toggle("in-view", e.isIntersecting);
+        });
+        document.querySelectorAll("[data-anim]").forEach((el) => io.observe(el));
+        document.addEventListener("astro:before-swap", () => io.disconnect(), { once: true });
+
+        const sheet = document.querySelector<HTMLElement>("[data-sheet]");
+        const opener = document.querySelector<HTMLElement>("[data-more-open]");
+        if (!sheet || !opener) return;
+        const setOpen = (open: boolean) => {
+          if (open) sheet.hidden = false;
+          requestAnimationFrame(() => sheet.classList.toggle("open", open));
+          opener.setAttribute("aria-expanded", String(open));
+          if (!open)
+            setTimeout(() => {
+              if (!sheet.classList.contains("open")) sheet.hidden = true;
+            }, 250);
+        };
+        opener.addEventListener("click", () => setOpen(true));
+        sheet.querySelectorAll("[data-more-close]").forEach((b) => b.addEventListener("click", () => setOpen(false)));
+      }
+      document.addEventListener("astro:page-load", init);
+    </script>
+
+    <style>
+      body {
+        display: grid;
+        grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 0;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding: 20px 14px 16px;
+        background: color-mix(in srgb, var(--bg-deepest) 80%, transparent);
+        border-right: 1px solid var(--line-1);
+        backdrop-filter: blur(8px);
+        overflow-y: auto;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px;
+        border-radius: var(--radius-md);
+        transition: background var(--t-fast);
+      }
+      .brand:hover {
+        background: var(--hover);
+      }
+      .avatar {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-weight: 800;
+        font-size: var(--fs-sm);
+        box-shadow: 0 0 0 4px var(--accent-a15);
+      }
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.25;
+        min-width: 0;
+      }
+      .brand-text strong {
+        font-size: var(--fs-md);
+        color: var(--text-strong);
+      }
+      .brand-text small {
+        font-family: var(--font-ui);
+        font-size: var(--fs-xs);
+        color: var(--text-dim-2);
+      }
+
+      .nav {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .nav-group {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .nav-title {
+        padding: 0 10px 4px;
+        font-size: var(--fs-xs);
+        color: var(--text-dim-3);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .nav-item {
+        --cat: var(--accent);
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 40px;
+        padding: 8px 10px;
+        font-family: var(--font-ui);
+        font-size: var(--fs-sm);
+        color: var(--text-dim-1);
+        border-radius: var(--radius-sm);
+        transition:
+          background var(--t-fast),
+          color var(--t-fast);
+      }
+      .nav-item:hover {
+        background: var(--hover);
+        color: var(--text-strong);
+      }
+      .nav-item :global(svg) {
+        color: var(--text-dim-2);
+        transition: color var(--t-fast);
+      }
+      .nav-item:hover :global(svg) {
+        color: var(--cat);
+      }
+      .nav-item[aria-current="page"] {
+        background: var(--bg-raised);
+        color: var(--text-strong);
+      }
+      .nav-item[aria-current="page"] :global(svg) {
+        color: var(--cat);
+      }
+      .nav-item[aria-current="page"]::before {
+        content: "";
+        position: absolute;
+        left: -14px;
+        top: 8px;
+        bottom: 8px;
+        width: 3px;
+        border-radius: 0 3px 3px 0;
+        background: var(--cat);
+      }
+      .count {
+        margin-left: auto;
+        font-style: normal;
+        font-size: var(--fs-xs);
+        color: var(--text-dim-3);
+      }
+
+      .side-foot {
+        margin-top: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .lang {
+        align-self: flex-start;
+      }
+      .lang a {
+        display: grid;
+        place-items: center;
+        min-width: 44px;
+        min-height: 32px;
+        font-family: var(--font-ui);
+        font-size: var(--fs-xs);
+        font-weight: 700;
+        color: var(--text-dim-1);
+        border-radius: 7px;
+        transition:
+          background var(--t-fast),
+          color var(--t-fast);
+      }
+      .lang a:hover {
+        background: var(--hover);
+        color: var(--text-strong);
+      }
+      .lang a[aria-pressed="true"] {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+      .person-links {
+        display: flex;
+        gap: 4px;
+      }
+      .icon-link {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: var(--radius-sm);
+        color: var(--text-dim-2);
+        border: 1px solid var(--line-1);
+        transition:
+          color var(--t-fast),
+          border-color var(--t-fast),
+          background var(--t-fast);
+      }
+      .icon-link:hover {
+        color: var(--accent);
+        border-color: var(--accent-a40);
+        background: var(--accent-a10);
+      }
+
+      .main {
+        min-width: 0;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        padding: clamp(20px, 4vw, 48px) clamp(16px, 4vw, 56px) 24px;
+      }
+      .footer {
+        margin-top: auto;
+        padding-top: 48px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: var(--fs-xs);
+        color: var(--text-dim-3);
+      }
+
+      .topbar,
+      .tabbar,
+      .sheet {
+        display: none;
+      }
+
+      @media (max-width: 860px) {
+        body {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .sidebar {
+          display: none;
+        }
+        .topbar {
+          position: sticky;
+          top: 0;
+          z-index: 20;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
+          background: color-mix(in srgb, var(--bg-page) 85%, transparent);
+          border-bottom: 1px solid var(--line-1);
+          backdrop-filter: blur(10px);
+        }
+        .topbar .brand strong {
+          font-size: var(--fs-md);
+          color: var(--text-strong);
+        }
+        .topbar .avatar {
+          width: 32px;
+          height: 32px;
+        }
+        .lang-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          min-height: 36px;
+          padding: 4px 12px;
+          font-size: var(--fs-xs);
+          font-weight: 700;
+          color: var(--text-dim-1);
+          border: 1px solid var(--line-2);
+          border-radius: 999px;
+        }
+        .main {
+          padding-bottom: calc(var(--tabbar-h) + 24px + env(safe-area-inset-bottom));
+        }
+        .tabbar {
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          z-index: 30;
+          display: grid;
+          grid-template-columns: repeat(5, 1fr);
+          height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+          padding-bottom: env(safe-area-inset-bottom);
+          background: color-mix(in srgb, var(--bg-deepest) 92%, transparent);
+          border-top: 1px solid var(--line-2);
+          backdrop-filter: blur(12px);
+        }
+        .tab {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 3px;
+          font-family: var(--font-ui);
+          font-size: 0.62rem;
+          color: var(--text-dim-2);
+          background: none;
+          border: 0;
+          cursor: pointer;
+          transition: color var(--t-fast);
+        }
+        .tab[aria-current="page"] {
+          color: var(--accent);
+        }
+        .sheet {
+          position: fixed;
+          inset: 0;
+          z-index: 40;
+          display: block;
+        }
+        .sheet[hidden] {
+          display: none;
+        }
+        .sheet-backdrop {
+          position: absolute;
+          inset: 0;
+          border: 0;
+          background: var(--backdrop);
+          opacity: 0;
+          transition: opacity var(--t-med);
+        }
+        .sheet-panel {
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+          padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
+          background: var(--bg-panel);
+          border-top: 1px solid var(--line-2);
+          border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+          transform: translateY(100%);
+          transition: transform var(--t-med) var(--ease);
+        }
+        .sheet.open .sheet-backdrop {
+          opacity: 1;
+        }
+        .sheet.open .sheet-panel {
+          transform: none;
+        }
+        .sheet-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-size: var(--fs-sm);
+          color: var(--text-dim-2);
+        }
+        .sheet-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+        }
+        .sheet-item {
+          --cat: var(--accent);
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          padding: 14px;
+          font-family: var(--font-ui);
+          font-size: var(--fs-sm);
+          background: var(--bg-deep);
+          border: 1px solid var(--line-2);
+          border-radius: var(--radius-md);
+        }
+        .sheet-item :global(svg) {
+          color: var(--cat);
+        }
+        .sheet-item[aria-current="page"] {
+          border-color: var(--cat);
+        }
+        .sheet-item .count {
+          position: absolute;
+          top: 14px;
+          right: 14px;
+        }
+        .sheet-foot {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+    </style>
+  </body>
+</html>

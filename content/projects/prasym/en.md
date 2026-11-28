@@ -1,0 +1,3 @@
+- custom meshes: spheres, cuboids and orbit lines,
+- real-time rendering with shading,
+- basic orbital physics and hierarchical systems.

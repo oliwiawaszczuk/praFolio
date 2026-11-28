@@ -1,0 +1,3 @@
+- runtime terrain and cave generators,
+- algorithm prototypes in Python,
+- before/after comparisons for parameter changes.

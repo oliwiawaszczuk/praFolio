@@ -1,0 +1,48 @@
+# Metadane projektu. Opis: pl.md / en.md obok. Pliki zdjęć wrzucaj do tego folderu.
+title:
+  pl: "praSzczur"
+  en: "praSzczur"
+summary:
+  pl: "Aplikacja do analizy danych MSI: workspace'y, przeglądarka widm i obrazów jonów, grafy node'ów i tablica na notatki."
+  en: "An app for MSI data analysis: workspaces, spectrum and ion-image viewer, node graphs and a whiteboard for notes."
+category: tools   # research | tools | notebook | dev | hardware
+status: active   # idea | planned | learning | active | paused | done
+start: "2026-09"
+end: "now"   # RRRR-MM albo now
+featured: false   # pokazuj na stronie startowej
+order: 1
+tags: [MSI, desktop, node graph]
+stack: [Tauri, Rust, Svelte, Python, FastAPI]
+widget: nodegraph   # msi | nmr | isotopes | nodegraph | terminal | latex
+cover: screen-ion-image.jpg
+gallery:
+  - file: screen-ion-image.jpg
+    caption:
+      pl: "Obraz jonowy m/z 555,25 (prążkowie). Dane syntetyczne, wygenerowane do portfolio."
+      en: "Ion image at m/z 555.25 (striatum). Synthetic data generated for this portfolio."
+  - file: screen-spectra.jpg
+    caption:
+      pl: "Widma trzech pikseli nałożone na siebie; widać przesunięcie linii bazowej detektora."
+      en: "Spectra of three pixels overlaid; the detector baseline offset is visible."
+  - file: screen-pipeline.jpg
+    caption:
+      pl: "Zestaw danych jako łańcuch node'ów: zakres m/z → bin size → wynik."
+      en: "A dataset as a node chain: m/z range → bin size → result."
+  - file: screen-mz-groups.jpg
+    caption:
+      pl: "Zakładka m/z: obraz jonowy DA-d3 (m/z 677,5) w czterech grupach naraz (REF, ketamina, MDMA, psylocybina), wspólna skala i widmo wokół wybranego m/z."
+      en: "The m/z tab: the DA-d3 ion image (m/z 677.5) in four groups at once (REF, ketamine, MDMA, psilocybin), a shared scale and the spectrum around the chosen m/z."
+  - file: screen-prespectra.jpg
+    caption:
+      pl: "preWidma: mapy pikseli dwóch grup, preprocessing jako graf node'ów i zsynchronizowane widma z wybranych pikseli."
+      en: "preSpectra: pixel maps of two groups, preprocessing as a node graph and synchronised spectra from chosen pixels."
+  - file: screen-nodegraph.jpg
+    caption:
+      pl: "Node Graph: mapa m/z → zakres intensywności → segmentacja k-means → morfologia → zestawy z segmentów → preprocessing → PLS-DA i lista m/z."
+      en: "Node Graph: m/z map → intensity range → k-means segmentation → morphology → sets from segments → preprocessing → PLS-DA and an m/z list."
+# Linki = „pinezki” na stronie projektu (brak linków = nic się nie pokazuje). kind: code | demo | web | paper | data | video | docs
+links: []
+# links:
+#   - kind: code
+#     url: https://github.com/oliwiawaszczuk/...
+related: [praszczur-msi, praimg]

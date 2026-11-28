@@ -1,0 +1,3 @@
+- interfejs przeniesiony z Figmy co do piksela,
+- stan w Zustand, style w Tailwindzie,
+- integracja z API z obsługą błędów.

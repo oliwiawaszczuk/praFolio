@@ -1,0 +1,3 @@
+- a joystick drives the vehicle live,
+- MicroPython code running directly on the microcontroller,
+- first steps in hardware-software communication.

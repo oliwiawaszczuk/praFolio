@@ -1,0 +1,3 @@
+- podgląd stanu pola po najechaniu: co rośnie i jak bardzo jest nawodnione,
+- rozbudowa pól, sadzenie, podlewanie,
+- wizualne etapy wzrostu i stany gleby.

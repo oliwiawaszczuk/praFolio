@@ -1,0 +1,23 @@
+# Metadane projektu. Opis: pl.md / en.md obok. Pliki zdjęć wrzucaj do tego folderu.
+title:
+  pl: "praPizza"
+  en: "praPizza"
+summary:
+  pl: "Pojazd sterowany joystickiem - mój pierwszy projekt IoT, w MicroPythonie."
+  en: "A joystick-controlled vehicle - my first IoT project, in MicroPython."
+category: hardware   # research | tools | notebook | dev | hardware
+status: done   # idea | planned | learning | active | paused | done
+start: "2025-08"
+order: 4
+tags: [MicroPython, robotics, IoT]
+stack: [MicroPython]
+cover: praPizza1.jpg
+gallery:
+  - praPizza1.jpg
+  - praPizza2.jpg
+  - praPizza3.jpg
+# Linki = „pinezki” na stronie projektu (brak linków = nic się nie pokazuje). kind: code | demo | web | paper | data | video | docs
+links: []
+# links:
+#   - kind: code
+#     url: https://github.com/oliwiawaszczuk/...

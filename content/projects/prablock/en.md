@@ -1,0 +1,2 @@
+- drag-and-drop blocks and line clearing,
+- saved games and a local leaderboard in JSON.

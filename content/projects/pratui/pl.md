@@ -1,0 +1,3 @@
+- dodawanie, usuwanie i edycja przedmiotów w lokalnej bazie,
+- konsola zapytań do filtrowania i analizy,
+- projekty powiązane z przedmiotami i historia użycia.

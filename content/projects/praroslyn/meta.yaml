@@ -1,0 +1,21 @@
+# Metadane projektu. Opis: pl.md / en.md obok. Pliki zdjęć wrzucaj do tego folderu.
+title:
+  pl: "praRoslyn"
+  en: "praRoslyn"
+summary:
+  pl: "Automatyczne podlewanie roślin - pompa i czujnik wilgotności gleby już działają, automatyka czeka."
+  en: "Automatic plant watering - pump and soil-moisture sensor work, automation is next."
+category: hardware   # research | tools | notebook | dev | hardware
+status: paused   # idea | planned | learning | active | paused | done
+start: "2026-05"
+order: 2
+tags: [IoT, sensors, automation]
+stack: [C++, Arduino]
+cover: praRoslyn1.jpg
+gallery:
+  - praRoslyn1.jpg
+# Linki = „pinezki” na stronie projektu (brak linków = nic się nie pokazuje). kind: code | demo | web | paper | data | video | docs
+links: []
+# links:
+#   - kind: code
+#     url: https://github.com/oliwiawaszczuk/...

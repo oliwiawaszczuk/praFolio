@@ -1,0 +1,23 @@
+# Metadane projektu. Opis: pl.md / en.md obok. Pliki zdjęć wrzucaj do tego folderu.
+title:
+  pl: "praLog"
+  en: "praLog"
+summary:
+  pl: "Usługa w tle na macOS, która co minutę zapisuje stan baterii przez IOKit i analizuje trendy."
+  en: "A macOS background service logging battery state every minute via IOKit and analysing trends."
+category: dev   # research | tools | notebook | dev | hardware
+status: done   # idea | planned | learning | active | paused | done
+start: "2025-04"
+order: 5
+tags: [macOS, data, system]
+stack: [Swift, Python, SQLite, NumPy]
+cover: praLog1.png
+gallery:
+  - praLog1.png
+  - praLog2.png
+  - praLog3.png
+# Linki = „pinezki” na stronie projektu (brak linków = nic się nie pokazuje). kind: code | demo | web | paper | data | video | docs
+links: []
+# links:
+#   - kind: code
+#     url: https://github.com/oliwiawaszczuk/...

@@ -1,0 +1,3 @@
+- add, remove and edit items in a local database,
+- a query console for filtering and analysis,
+- projects linked to items, with usage history.

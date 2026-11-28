@@ -1,0 +1,22 @@
+# Metadane projektu. Opis: pl.md / en.md obok. Pliki zdjęć wrzucaj do tego folderu.
+title:
+  pl: "Generowanie proceduralne"
+  en: "Procedural generation"
+summary:
+  pl: "Generatory terenu i jaskiń w Unity oraz prototypy algorytmów w Pythonie."
+  en: "Terrain and cave generators in Unity plus algorithm prototypes in Python."
+category: dev   # research | tools | notebook | dev | hardware
+status: done   # idea | planned | learning | active | paused | done
+start: "2024-07"
+order: 11
+tags: [gamedev, algorithms]
+stack: [Unity, C#, Python]
+cover: PCG1.png
+gallery:
+  - PCG1.png
+  - PCG2.png
+# Linki = „pinezki” na stronie projektu (brak linków = nic się nie pokazuje). kind: code | demo | web | paper | data | video | docs
+links: []
+# links:
+#   - kind: code
+#     url: https://github.com/oliwiawaszczuk/...

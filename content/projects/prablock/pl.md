@@ -1,0 +1,2 @@
+- przeciąganie bloków i czyszczenie pełnych linii,
+- zapis gry i lokalny ranking w JSON.

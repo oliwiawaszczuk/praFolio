@@ -1,0 +1,319 @@
+# Teksty widgetów (etykiety przycisków, podpowiedzi). Klucze muszą zostać, wartości możesz zmieniać.
+
+msi:
+  title: { pl: "Eksplorator MSI: syntetyczny mózg szczura", en: "MSI explorer: synthetic rat brain" }
+  mz: { pl: m/z, en: m/z }
+  window: { pl: Okno (bin), en: Window (bin) }
+  mode: { pl: Przetwarzanie, en: Processing }
+  raw: { pl: Surowe, en: Raw }
+  ticRaw: { pl: TIC na surowych, en: TIC on raw }
+  ticCorr: { pl: Tło → TIC, en: Baseline → TIC }
+  noise: { pl: Szum, en: Noise }
+  on: { pl: wł., en: on }
+  off: { pl: wył., en: off }
+  markers: { pl: Jony, en: Ions }
+  pixel: { pl: Widmo piksela, en: Pixel spectrum }
+  mean: { pl: średnie widmo, en: mean spectrum }
+  tapHint: { pl: "Dotknij obrazu, żeby zobaczyć widmo. Dotknij widma, żeby zmienić m/z.", en: "Tap the image to see a spectrum. Tap the spectrum to change m/z." }
+  zoomAll: { pl: Całe widmo, en: Full range }
+  zoomPeak: { pl: Przybliż pik, en: Zoom to peak }
+  offsetShare: { pl: offset w TIC, en: offset in TIC }
+  regions: { pl: Regiony, en: Regions }
+  showRegions: { pl: Pokaż regiony, en: Show regions }
+  scale: { pl: Skala, en: Scale }
+  synthetic: { pl: dane syntetyczne, en: synthetic data }
+  noteRaw: { pl: "Surowe: offset detektora dodaje się do każdego piksela, także poza tkanką.", en: "Raw: the detector offset adds to every pixel, also off-tissue." }
+  noteTicRaw: { pl: "TIC liczony na surowych danych to głównie offset - normalizacja przenosi jego pasy na obraz.", en: "TIC on raw data is mostly offset - normalisation stamps its stripes onto the image." }
+  noteTicCorr: { pl: "Najpierw tło, potem TIC: pasy znikają, kontrast regionów wraca.", en: "Baseline first, then TIC: the stripes vanish and region contrast returns." }
+  noteBin: { pl: "Szerokie okno łączy dwa bliskie jony z różnych regionów w jeden mieszany obraz.", en: "A wide window merges two close ions from different regions into one mixed image." }
+
+nmr:
+  title: { pl: "Multiplet NMR: reguła n+1", en: "NMR multiplet: the n+1 rule" }
+  group1: { pl: Sąsiedzi A, en: Neighbours A }
+  group2: { pl: Sąsiedzi B, en: Neighbours B }
+  j: { pl: J, en: J }
+  field: { pl: Pole spektrometru, en: Spectrometer field }
+  width: { pl: Szerokość linii, en: Line width }
+  presets: { pl: Przykłady, en: Examples }
+  tree: { pl: Drzewko rozszczepień, en: Splitting tree }
+  lines: { pl: linii, en: lines }
+  pattern: { pl: Wzór, en: Pattern }
+  reset: { pl: Od nowa, en: Reset }
+  hint: { pl: "Zwiększ liczbę sąsiadów albo zmień J i patrz, jak sygnał się rozszczepia.", en: "Add neighbours or change J and watch the signal split." }
+  inPpm: { pl: "1 Hz w ppm", en: "1 Hz in ppm" }
+
+isotopes:
+  title: { pl: "Rozkład izotopowy ze wzoru", en: "Isotope pattern from a formula" }
+  formula: { pl: Wzór sumaryczny, en: Molecular formula }
+  ion: { pl: Jon, en: Ion }
+  resolution: { pl: Rozdzielczość, en: Resolution }
+  presets: { pl: Przykłady, en: Examples }
+  mono: { pl: masa monoizotopowa, en: monoisotopic mass }
+  avg: { pl: masa średnia, en: average mass }
+  invalid: { pl: "Nie rozumiem wzoru. Przykład: C8H11NO2", en: "Cannot parse the formula. Example: C8H11NO2" }
+  hint: { pl: "Wpisz wzór albo wybierz przykład. Chlor i brom dają charakterystyczne pary pików.", en: "Type a formula or pick an example. Chlorine and bromine give tell-tale peak pairs." }
+  table: { pl: Piki, en: Peaks }
+
+nodegraph:
+  title: { pl: "Pipeline jako graf node'ów", en: "Pipeline as a node graph" }
+  hint: { pl: "Przeciągaj node'y. Suwaki w node'ach od razu zmieniają wynik.", en: "Drag the nodes. Sliders inside nodes update the result live." }
+  load: { pl: Wczytaj obraz, en: Load image }
+  source: { pl: Źródło, en: Source }
+  photo: { pl: Gołąb, en: Pigeon }
+  scan: { pl: Skan, en: Scan }
+  blur: { pl: Rozmycie Gaussa, en: Gaussian blur }
+  threshold: { pl: Próg, en: Threshold }
+  edges: { pl: Krawędzie, en: Edges }
+  view: { pl: Podgląd, en: Preview }
+  sigma: { pl: σ, en: σ }
+  level: { pl: poziom, en: level }
+  bypass: { pl: Pomiń, en: Bypass }
+  reset: { pl: Ułóż od nowa, en: Reset layout }
+  noise: { pl: szum, en: noise }
+
+terminal:
+  title: { pl: "praftCMD w przeglądarce", en: "praftCMD in the browser" }
+  hint: { pl: "To mały terminal z tym portfolio w środku. Wpisz komendę (ls, cd, cat) albo stuknij nazwę folderu lub pliku.", en: "A small terminal with this portfolio inside. Type a command (ls, cd, cat) or tap a folder or file name." }
+  placeholder: { pl: Wpisz komendę…, en: Type a command… }
+  run: { pl: Uruchom, en: Run }
+  newTab: { pl: Nowa karta, en: New tab }
+  closeTab: { pl: Zamknij kartę, en: Close tab }
+  workspace: { pl: Portfolio, en: Portfolio }
+  running: { pl: działa, en: running }
+  suggestions: { pl: "Spróbuj:", en: "Try:" }
+  user: { pl: oliwia, en: oliwia }
+  home: { pl: /Users/oliwia, en: /Users/oliwia }
+  opening: { pl: "Otwieram", en: "Opening" }
+  projectsDir: { pl: projekty, en: projects }
+  aboutFile: { pl: o-mnie.md, en: about-me.md }
+  contactFile: { pl: kontakt.txt, en: contact.txt }
+  dir_research: { pl: badania, en: research }
+  dir_tools: { pl: narzedzia, en: tools }
+  dir_notebook: { pl: notatnik, en: notebook }
+  dir_dev: { pl: programowanie, en: software }
+  dir_hardware: { pl: elektronika, en: hardware }
+  help:
+    pl: |-
+      ls [folder] | zawartość folderu
+      cd <folder> | wejdź do folderu (.. = wyżej, ~ = start)
+      cat <plik> | pokaż plik
+      open <projekt> | otwórz stronę projektu
+      tree | drzewko folderów
+      pwd | gdzie jestem
+      whoami | kim jestem
+      clear | wyczyść kartę
+    en: |-
+      ls [folder] | list a folder
+      cd <folder> | enter a folder (.. = up, ~ = home)
+      cat <file> | show a file
+      open <project> | open the project page
+      tree | folder tree
+      pwd | where am I
+      whoami | who am I
+      clear | clear the tab
+
+latex:
+  title: { pl: "Edytor LaTeX z podglądem na żywo", en: "LaTeX editor with a live preview" }
+  hint: { pl: "Pisz po lewej, podgląd po prawej zmienia się od razu. Przyciski wstawiają gotowe fragmenty, karty u góry to inne notatki.", en: "Type on the left, the preview on the right updates instantly. The buttons insert ready snippets, the tabs on top are other notes." }
+  project: { pl: studia-notatki, en: studia-notatki }
+  reset: { pl: Przywróć, en: Restore }
+  zoomIn: { pl: Powiększ, en: Zoom in }
+  zoomOut: { pl: Pomniejsz, en: Zoom out }
+  compiled: { pl: "czas podglądu", en: "preview time" }
+  editor: { pl: Źródło, en: Source }
+  preview: { pl: Podgląd, en: Preview }
+  bold: { pl: Pogrubienie, en: Bold }
+  italic: { pl: Kursywa, en: Italic }
+  heading: { pl: Podrozdział, en: Subsection }
+  list: { pl: Lista, en: List }
+  numbered: { pl: Lista numerowana, en: Numbered list }
+  formula: { pl: Wzór, en: Formula }
+  box: { pl: Boks, en: Box }
+  table: { pl: Tabela, en: Table }
+  months:
+    pl: stycznia|lutego|marca|kwietnia|maja|czerwca|lipca|sierpnia|września|października|listopada|grudnia
+    en: January|February|March|April|May|June|July|August|September|October|November|December
+  words:
+    pl: Tabela|Rysunek|Definicja|Twierdzenie|Fakty|Uwaga|Ważne|Pułapka|Podsumowanie|obraz
+    en: Table|Figure|Definition|Theorem|Facts|Note|Important|Trap|Summary|image
+  # Przykładowe pliki w widgecie: „nazwa|przedmiot”, potem treść (fragmenty prawdziwych notatek).
+  file1: { pl: "01_boksy.tex|Przyklad", en: "01_boxes.tex|Example" }
+  src1:
+    pl: |-
+      \notatka[04.11.2026]{Przykładowa notatka}
+
+      Zwykły tekst z \pojecie{ważnym pojęciem} i wzorem $E = mc^2$, a temperatura to $95\degree$C.
+
+      \begin{fakty}[Fakty o projekcie]
+      Koszt: 3 miliardy dolarów\\
+      Czas trwania: 15 lat
+      \end{fakty}
+
+      \begin{definicja}[PCR]
+      Reakcja łańcuchowa polimerazy namnaża wybrany fragment DNA.
+      \end{definicja}
+
+      \begin{uwaga}
+      Coś, o czym warto pamiętać.
+      \end{uwaga}
+
+      \begin{wazne}[Na kolokwium]
+      ddNTP nie ma grupy \mbox{-OH} na końcu 3$'$.
+      \end{wazne}
+
+      \subsection{Podsumowanie}
+      \begin{podsumowanie}
+      Jedna notatka to jeden plik w \texttt{content/}.
+      \end{podsumowanie}
+    en: |-
+      \notatka[04.11.2026]{Sample note}
+
+      Plain text with an \pojecie{important term} and a formula $E = mc^2$, and the temperature is $95\degree$C.
+
+      \begin{fakty}[Project facts]
+      Cost: 3 billion dollars\\
+      Duration: 15 years
+      \end{fakty}
+
+      \begin{definicja}[PCR]
+      The polymerase chain reaction amplifies a chosen DNA fragment.
+      \end{definicja}
+
+      \begin{uwaga}
+      Something worth remembering.
+      \end{uwaga}
+
+      \begin{wazne}[For the exam]
+      ddNTP has no \mbox{-OH} group at the 3$'$ end.
+      \end{wazne}
+
+      \subsection{Summary}
+      \begin{podsumowanie}
+      One note is one file in \texttt{content/}.
+      \end{podsumowanie}
+  file2: { pl: "04-sekwencjonowanie.tex|bioinformatyka", en: "04-sequencing.tex|bioinformatics" }
+  src2:
+    pl: |-
+      \notatka[26.10.2026][Bioinformatyka - Wykład 4]{Sekwencjonowanie}
+      \begin{podsumowanie}[O czym wykład]
+      Metody historyczne i nowoczesne odczytu sekwencji nici DNA oraz analiza uzyskanych danych.
+      \end{podsumowanie}
+
+      \subsection{Human Genome Project}
+
+      HGP - projekt miał na celu dokładne poznanie ludzkiego genomu. Używano Sangera, czyli odczyt rzędu setek zasad (nukleotydów).
+
+      \begin{fakty}
+      Koszt: 3 miliardy dolarów \\
+      Czas trwania: 15 lat \\
+      Na koniec (2003) około 92\% sekwencji i mniej niż 400 luk
+      \end{fakty}
+
+      \subsection{Metody I generacji: Sanger}
+
+      \textit{dNTP} to nukleotyd z grupą -OH na końcu 3' - pozwala na przyłączanie się kolejnych nukleotydów. \textit{ddNTP} to rodzina 4 nukleotydów:
+      \begin{itemize}
+        \item ddATP (adenina),
+        \item ddTTP (tymina),
+        \item ddGTP (guanina),
+        \item ddCTP (cytozyna).
+      \end{itemize}
+
+      \begin{figure}[H]
+          \centering
+          \includegraphics[width=0.6\textwidth]{images/dna-i-metoda.png}
+          \caption{Metoda Sangera}
+      \end{figure}
+    en: |-
+      \notatka[26.10.2026][Bioinformatics - Lecture 4]{Sequencing}
+      \begin{podsumowanie}[What the lecture is about]
+      Historical and modern methods of reading DNA sequences, and analysing the data.
+      \end{podsumowanie}
+
+      \subsection{Human Genome Project}
+
+      HGP aimed to map the human genome precisely. It used Sanger sequencing, reading hundreds of bases (nucleotides) at a time.
+
+      \begin{fakty}
+      Cost: 3 billion dollars \\
+      Duration: 15 years \\
+      By the end (2003) about 92\% of the sequence and fewer than 400 gaps
+      \end{fakty}
+
+      \subsection{First generation: Sanger}
+
+      \textit{dNTP} is a nucleotide with an -OH group at the 3' end, so more nucleotides can attach. \textit{ddNTP} is a family of 4 nucleotides:
+      \begin{itemize}
+        \item ddATP (adenine),
+        \item ddTTP (thymine),
+        \item ddGTP (guanine),
+        \item ddCTP (cytosine).
+      \end{itemize}
+
+      \begin{figure}[H]
+          \centering
+          \includegraphics[width=0.6\textwidth]{images/dna-i-metoda.png}
+          \caption{Sanger method}
+      \end{figure}
+  file3: { pl: "03.tex|Biosygnaly Raport", en: "03.tex|Biosignals Report" }
+  src3:
+    pl: |-
+      \section{Beztrendowa analiza fluktuacji}
+
+      \subsection{Metody}
+      DFA służy do badania korelacji długozasięgowych w szeregach niestacjonarnych. Dla sygnału samopodobnego $F(n) \propto n^{\alpha}$.
+
+      \begin{enumerate}
+        \item Odcięcie średniej i scałkowanie: $y_k = \sum_{i=1}^{k} (RR_i - \overline{RR})$.
+        \item Podział na okna długości $n$ i dopasowanie prostej w każdym oknie.
+        \item Średnia kwadratowa odchyleń od trendu:
+      \end{enumerate}
+
+      \begin{equation}
+      F(n) = \sqrt{\frac{1}{N} \sum_{k=1}^{N} \left(y_k - y_n(k)\right)^2}
+      \end{equation}
+
+      \subsection{Wyniki DFA}
+
+      \begin{table}[H]
+          \centering
+          \begin{tabular}{lrrr}
+              \toprule
+              Wykładnik & NSR (1000 RR) & NSR (cały) & CHF (cały) \\
+              \midrule
+              $\alpha_1$ ($n \le 16$) & 1.45 & 1.12 & 0.53 \\
+              $\alpha_2$ ($n \ge 16$) & 1.03 & 1.11 & 0.71 \\
+              \bottomrule
+          \end{tabular}
+          \caption{Wykładniki skalowania DFA.}
+      \end{table}
+    en: |-
+      \section{Detrended fluctuation analysis}
+
+      \subsection{Methods}
+      DFA measures long-range correlations in non-stationary series. For a self-similar signal $F(n) \propto n^{\alpha}$.
+
+      \begin{enumerate}
+        \item Subtract the mean and integrate: $y_k = \sum_{i=1}^{k} (RR_i - \overline{RR})$.
+        \item Split into windows of length $n$ and fit a line in each.
+        \item Root mean square of the deviations from the trend:
+      \end{enumerate}
+
+      \begin{equation}
+      F(n) = \sqrt{\frac{1}{N} \sum_{k=1}^{N} \left(y_k - y_n(k)\right)^2}
+      \end{equation}
+
+      \subsection{DFA results}
+
+      \begin{table}[H]
+          \centering
+          \begin{tabular}{lrrr}
+              \toprule
+              Exponent & NSR (1000 RR) & NSR (whole) & CHF (whole) \\
+              \midrule
+              $\alpha_1$ ($n \le 16$) & 1.45 & 1.12 & 0.53 \\
+              $\alpha_2$ ($n \ge 16$) & 1.03 & 1.11 & 0.71 \\
+              \bottomrule
+          \end{tabular}
+          \caption{DFA scaling exponents.}
+      \end{table}

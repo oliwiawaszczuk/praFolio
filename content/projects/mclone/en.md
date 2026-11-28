@@ -1,0 +1,2 @@
+- Perlin-noise terrain driven by frequency, seed and amplitude,
+- placing and removing blocks with a hotbar.

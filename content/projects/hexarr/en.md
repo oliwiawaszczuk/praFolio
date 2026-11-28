@@ -1,0 +1,3 @@
+- a hex grid with destructible resources (trees, rocks) and plant growth cycles,
+- tree cutting, mining, carrying water, harvesting fruit,
+- a full Blender-to-Unity model pipeline.

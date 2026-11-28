@@ -1,0 +1,3 @@
+- real-time temperature and humidity,
+- current time next to the readings,
+- a custom bitmap on the display, sent bit by bit over I2C.

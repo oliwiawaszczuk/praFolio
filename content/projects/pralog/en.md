@@ -1,0 +1,3 @@
+- battery level and charging state every minute (IOKit Power Sources),
+- stored in SQLite, trends analysed in Python (NumPy, Matplotlib),
+- runs silently as a launchd service.

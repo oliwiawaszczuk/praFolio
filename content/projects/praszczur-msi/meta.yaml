@@ -1,0 +1,23 @@
+# Metadane projektu. Opis: pl.md / en.md obok. Pliki zdjęć wrzucaj do tego folderu.
+title:
+  pl: "Preprocessing obrazowania MSI mózgu szczura"
+  en: "Preprocessing rat-brain MSI data"
+summary:
+  pl: "Jak zamienić surowe widma MALDI-TOF w obrazy, którym można ufać? Offset detektora, szum, normalizacja i wybór pików."
+  en: "How do you turn raw MALDI-TOF spectra into images you can trust? Detector offset, noise, normalisation and peak picking."
+category: research   # research | tools | notebook | dev | hardware
+status: active   # idea | planned | learning | active | paused | done
+progress: 35   # 0-100, opcjonalnie
+start: "2026-09"
+end: "now"   # RRRR-MM albo now
+featured: true   # pokazuj na stronie startowej
+order: 1
+tags: [MSI, MALDI-TOF, preprocessing, neuro]
+stack: [Python, NumPy, SciPy, pyimzML]
+widget: msi   # msi | nmr | isotopes | nodegraph | terminal | latex
+# Linki = „pinezki” na stronie projektu (brak linków = nic się nie pokazuje). kind: code | demo | web | paper | data | video | docs
+links: []
+# links:
+#   - kind: code
+#     url: https://github.com/oliwiawaszczuk/...
+related: [praszczur-app, msi-basics, mass-spec]

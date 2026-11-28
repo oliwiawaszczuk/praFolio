@@ -1,0 +1,25 @@
+# Metadane projektu. Opis: pl.md / en.md obok. Pliki zdjęć wrzucaj do tego folderu.
+title:
+  pl: "LRA - Login REST API"
+  en: "LRA - Login REST API"
+summary:
+  pl: "Backend do zarządzania użytkownikami: rejestracja, logowanie, odświeżanie tokenów, bcrypt, JWT."
+  en: "A user-management back end: registration, login, token refresh, bcrypt, JWT."
+category: dev   # research | tools | notebook | dev | hardware
+status: done   # idea | planned | learning | active | paused | done
+start: "2025-04"
+order: 6
+tags: [backend, API, security]
+stack: [Python, Flask, PostgreSQL, Docker]
+cover: LRA1.png
+gallery:
+  - LRA1.png
+  - LRA2.png
+  - LRA3.png
+  - LRA4.png
+  - LRA6.png
+# Linki = „pinezki” na stronie projektu (brak linków = nic się nie pokazuje). kind: code | demo | web | paper | data | video | docs
+links: []
+# links:
+#   - kind: code
+#     url: https://github.com/oliwiawaszczuk/...

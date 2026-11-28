@@ -1,0 +1,37 @@
+---
+import { getSite } from "../lib/site";
+import { tr, type Locale } from "../lib/i18n";
+import type { Status } from "../lib/model";
+
+interface Props {
+  status: Status;
+  locale: Locale;
+}
+const { status, locale } = Astro.props;
+---
+
+<span class="badge mono" style={`--st: var(--st-${status})`}>
+  <i class="dot"></i>{tr(getSite().status[status], locale)}
+</span>
+
+<style>
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 3px 10px 3px 8px;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--st);
+    background: color-mix(in srgb, var(--st) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--st) 35%, transparent);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--st);
+  }
+</style>

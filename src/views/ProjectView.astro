@@ -1,0 +1,395 @@
+---
+import { render } from "astro:content";
+import { getImage } from "astro:assets";
+import Cover from "../components/Cover.astro";
+import StatusBadge from "../components/StatusBadge.astro";
+import LinkPins from "../components/LinkPins.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import Widget from "../components/Widget.astro";
+import Gallery from "../components/Gallery.svelte";
+import Icon from "../ui/Icon.astro";
+import { getSite } from "../lib/site";
+import { getBody, getProjects, media, type Project } from "../lib/projects";
+import { sectionOf } from "../lib/nav";
+import { fmtMonth, href, tr, type Locale } from "../lib/i18n";
+
+interface Props {
+  locale: Locale;
+  project: Project;
+}
+const { locale, project } = Astro.props;
+const site = getSite();
+const d = project.data;
+const nav = sectionOf(d.category);
+const sec = site.sections[nav.key as keyof typeof site.sections];
+const body = await getBody(project.id, locale);
+const Content = body ? (await render(body)).Content : null;
+
+const siblings = await getProjects(d.category);
+const idx = siblings.findIndex((p) => p.id === project.id);
+const prev = idx > 0 ? siblings[idx - 1] : undefined;
+const next = idx < siblings.length - 1 ? siblings[idx + 1] : undefined;
+const all = await getProjects();
+const related = d.related.map((id) => all.find((p) => p.id === id)!).filter(Boolean);
+
+const gallery = await Promise.all(
+  d.gallery.map(async (g) => {
+    const file = typeof g === "string" ? g : g.file;
+    const caption = typeof g === "string" ? "" : tr(g.caption, locale);
+    const m = media(project.id, file);
+    if (m.type === "video") return { type: "video" as const, src: m.src, full: m.src, caption, w: 16, h: 9 };
+    const thumb = await getImage({ src: m.src, width: 480 });
+    const full = await getImage({ src: m.src, width: Math.min(1800, m.src.width) });
+    return { type: "image" as const, src: thumb.src, full: full.src, caption, w: m.src.width, h: m.src.height };
+  }),
+);
+const period = d.start
+  ? `${fmtMonth(d.start, locale)}${d.end ? ` – ${d.end === "now" ? tr(site.ui.now, locale) : fmtMonth(d.end, locale)}` : ""}`
+  : "";
+const labels = Object.fromEntries(
+  (["enlarge", "close", "prevImage", "nextImage"] as const).map((k) => [k, tr(site.ui[k], locale)]),
+);
+---
+
+<article class="project" style={`--cat: var(--cat-${d.category})`}>
+  <a class="back mono rise" href={href(locale, nav.path)}>
+    <Icon name="arrowLeft" size={16} />
+    {tr(sec.title, locale)}
+  </a>
+
+  <header class="hero rise" style="--i: 1">
+    <div class="hero-text">
+      <div class="meta-line">
+        <StatusBadge status={d.status} locale={locale} />
+        {period && <span class="mono dim">{period}</span>}
+      </div>
+      <h1>{tr(d.title, locale)}</h1>
+      <p class="summary">{tr(d.summary, locale)}</p>
+      {
+        d.progress !== undefined && (
+          <div class="progress">
+            <span class="mono">
+              {tr(site.ui.progress, locale)} · {d.progress}%
+            </span>
+            <div class="bar">
+              <i style={`width: ${d.progress}%`} />
+            </div>
+          </div>
+        )
+      }
+    </div>
+    <div class="hero-cover">
+      <Cover id={project.id} category={d.category} cover={d.cover} alt={tr(d.title, locale)} width={900} eager />
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="main-col">
+      {
+        d.widget && (
+          <section class="lab rise" style="--i: 2">
+            <h2 class="section-title mono">
+              <Icon name="flask" size={15} />
+              {tr(site.ui.lab, locale)}
+              <small>{tr(site.ui.labHint, locale)}</small>
+            </h2>
+            <Widget widget={d.widget} locale={locale} project={project.id} />
+          </section>
+        )
+      }
+
+      {
+        Content && (
+          <div class="prose rise" style="--i: 3">
+            <Content />
+          </div>
+        )
+      }
+
+      {
+        gallery.length > 0 && (
+          <section class="gallery">
+            <h2 class="section-title mono">
+              <Icon name="image" size={15} />
+              {tr(site.ui.gallery, locale)}
+            </h2>
+            <Gallery client:visible items={gallery} labels={labels} />
+          </section>
+        )
+      }
+    </div>
+
+    <aside class="side rise" style="--i: 2">
+      <LinkPins project={project} locale={locale} />
+      {
+        d.stack.length > 0 && (
+          <div class="facet">
+            <h2 class="facet-title mono">{tr(site.ui.stack, locale)}</h2>
+            <div class="chips">
+              {d.stack.map((s) => (
+                <span class="chip">{s}</span>
+              ))}
+            </div>
+          </div>
+        )
+      }
+      {
+        d.tags.length > 0 && (
+          <div class="facet">
+            <h2 class="facet-title mono">{tr(site.ui.tags, locale)}</h2>
+            <div class="chips">
+              {d.tags.map((t) => (
+                <span class="chip">#{t}</span>
+              ))}
+            </div>
+          </div>
+        )
+      }
+    </aside>
+  </div>
+
+  {
+    related.length > 0 && (
+      <section class="related">
+        <h2 class="section-title mono">
+          <Icon name="link" size={15} />
+          {tr(site.ui.related, locale)}
+        </h2>
+        <div class="related-grid">
+          {related.map((p, i) => (
+            <ProjectCard project={p} locale={locale} index={i} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <nav class="pager">
+    {
+      prev ? (
+        <a class="pager-link" href={href(locale, `p/${prev.id}`)}>
+          <Icon name="arrowLeft" size={18} />
+          <span>
+            <small class="mono">{tr(site.ui.prev, locale)}</small>
+            {tr(prev.data.title, locale)}
+          </span>
+        </a>
+      ) : (
+        <span />
+      )
+    }
+    {
+      next && (
+        <a class="pager-link right" href={href(locale, `p/${next.id}`)}>
+          <span>
+            <small class="mono">{tr(site.ui.next, locale)}</small>
+            {tr(next.data.title, locale)}
+          </span>
+          <Icon name="arrowRight" size={18} />
+        </a>
+      )
+    }
+  </nav>
+</article>
+
+<style>
+  .project {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    min-width: 0;
+  }
+  .back {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 4px 12px 4px 8px;
+    font-size: var(--fs-xs);
+    color: var(--text-dim-1);
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    transition:
+      color var(--t-fast),
+      border-color var(--t-fast);
+  }
+  .back:hover {
+    color: var(--cat);
+    border-color: var(--cat);
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+  }
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .meta-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .dim {
+    font-size: var(--fs-xs);
+    color: var(--text-dim-3);
+  }
+  h1 {
+    font-size: var(--fs-2xl);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text-strong);
+  }
+  .summary {
+    font-size: 1.08rem;
+    color: var(--text-dim-1);
+    max-width: 56ch;
+  }
+  .progress {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 360px;
+    font-size: var(--fs-xs);
+    color: var(--text-dim-2);
+  }
+  .bar {
+    height: 6px;
+    background: var(--line-2);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .bar i {
+    display: block;
+    height: 100%;
+    background: var(--cat);
+    border-radius: 3px;
+    animation: grow 1s var(--ease) both;
+    transform-origin: left;
+  }
+  @keyframes grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  .hero-cover {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--line-2);
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 32px;
+    align-items: start;
+  }
+  .main-col {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    min-width: 0;
+  }
+  .side {
+    position: sticky;
+    top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .section-title,
+  .facet-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--text-dim-2);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .section-title :global(svg) {
+    color: var(--cat);
+  }
+  .section-title small {
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--text-dim-3);
+  }
+  .facet-title {
+    margin-bottom: 8px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 16px;
+  }
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line-1);
+  }
+  .pager-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 48%;
+    padding: 12px 14px;
+    color: var(--text);
+    background: var(--bg-panel);
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius-md);
+    transition:
+      border-color var(--t-fast),
+      transform var(--t-fast);
+  }
+  .pager-link:hover {
+    border-color: var(--cat);
+  }
+  .pager-link span {
+    display: flex;
+    flex-direction: column;
+    font-size: var(--fs-md);
+    min-width: 0;
+  }
+  .pager-link small {
+    font-size: var(--fs-xs);
+    color: var(--text-dim-3);
+  }
+  .right {
+    text-align: right;
+    margin-left: auto;
+  }
+
+  @media (max-width: 1100px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .side {
+      position: static;
+      order: -1;
+    }
+  }
+  @media (max-width: 760px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hero-cover {
+      order: -1;
+    }
+  }
+</style>

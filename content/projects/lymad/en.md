@@ -1,0 +1,4 @@
+- a responsive, modular React and Tailwind UI,
+- login, registration and auto-login via HTTP-only cookies and JWT,
+- a Python back end with PostgreSQL, deployed behind Nginx,
+- a template for further scalable web systems.
