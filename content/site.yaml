@@ -34,14 +34,13 @@ home:
     pl: programistka → nauka
     en: software engineer → science
   title:
-    pl: Buduję narzędzia, żeby lepiej rozumieć dane naukowe.
-    en: I build tools to understand scientific data better.
+    pl: Buduję narzędzia, żeby lepiej rozumieć naukę.
+    en: I build tools to understand science better.
   lead:
     pl: >-
       Od lat tworzę oprogramowanie, a obecnie łączę te umiejętności z naukami przyrodniczymi. Specjalizuję się w analizie danych z obrazowania metodą spektrometrii mas (MALDI-TOF imaging): przetwarzaniu widm, wizualizacji rozkładu związków w tkankach i identyfikacji małocząsteczkowych metabolitów, w tym neuroprzekaźników. Poszerzam wiedzę z chemii organicznej i spektroskopii NMR, aby lepiej interpretować dane od strony chemicznej.
     en: >-
-      I spent years writing apps and games. Now I work on mass spectrometry imaging, NMR
-      and medical image analysis.
+      I have been building software for years, and now I combine those skills with the natural sciences. I specialise in analysing mass spectrometry imaging data (MALDI-TOF imaging): processing spectra, visualising how compounds are distributed in tissue and identifying small-molecule metabolites, including neurotransmitters. I am expanding my knowledge of organic chemistry and NMR spectroscopy to interpret the data better from the chemical side.
   ctaPrimary: { pl: Zobacz badania, en: See research }
   ctaSecondary: { pl: O mnie, en: About me }
   showcaseHint:
@@ -50,7 +49,7 @@ home:
   # Mała pigułka pod przyciskami na starcie; prowadzi do „Szukam” w „O mnie”.
   open:
     pl: Jestem otwarta na nowe wyzwania naukowe i realne projekty badawcze
-    en: Open to new scientific challenges and real research projects
+    en: I am open to new scientific challenges and real research projects
   nowTitle: { pl: Teraz pracuję nad, en: Currently working on }
   areasTitle: { pl: Od czego zacząć, en: Where to start }
   alsoTitle: { pl: "Wcześniej i obok:", en: "Earlier and alongside:" }
@@ -73,7 +72,7 @@ sections:
     short: { pl: Notatnik, en: Notebook }
     lead:
       pl: Czego się uczę. Każdy temat ma status i coś do kliknięcia, bo najlepiej widzieć efekty.
-      en: What I am learning. Each topic has a status and something to play with, because I understand best when I can change a parameter and see the effect.
+      en: What I am learning. Each topic has a status and something to click, because seeing the effects works best.
   dev:
     title: { pl: Programowanie, en: Software }
     short: { pl: Programowanie, en: Software }
@@ -85,7 +84,7 @@ sections:
     short: { pl: Elektronika, en: Hardware }
     lead:
       pl: Mikrokontrolery, czujniki, prototypy i CAD. Część skończona, część czeka na swoją kolej - kiedyś wrócę.
-      en: Microcontrollers, sensors, prototypes and CAD. Some finished, some waiting their turn.
+      en: Microcontrollers, sensors, prototypes and CAD. Some finished, some waiting their turn - I will come back to them one day.
   log:
     title: { pl: Dziennik, en: Log }
     short: { pl: Dziennik, en: Log }
@@ -193,7 +192,7 @@ about:
     # Formy współpracy - krótkie etykiety pod tekstem.
     forms:
       - { pl: temat pracy inżynierskiej, en: engineering thesis topic }
-      - { pl: praktyki i staże, en: internships }
+      - { pl: praktyki i staże, en: internships and traineeships }
       - { pl: projekt badawczy w zespole, en: research project in a team }
       - { pl: ciekawe projekty naukowe, en: interesting science projects }
   facts:

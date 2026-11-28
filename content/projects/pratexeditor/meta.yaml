@@ -4,7 +4,7 @@ title:
   en: "praTexEditOR"
 summary:
   pl: "Lokalny edytor LaTeX na wszystkie systemy operacyjne (jak Overleaf bez chmury): drzewo plików, edytor, PDF na żywo i SyncTeX. Służy do pisania notatek i prac naukowych"
-  en: "A local LaTeX editor for macOS (Overleaf without the cloud): file tree, editor, live PDF and SyncTeX. I write my university notes in it."
+  en: "A local LaTeX editor for every operating system (like Overleaf without the cloud): file tree, editor, live PDF and SyncTeX. For writing notes and scientific papers."
 category: tools   # research | tools | notebook | dev | hardware
 status: active   # idea | planned | learning | active | paused | done
 start: "2026-10"
