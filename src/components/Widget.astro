@@ -5,6 +5,7 @@ import IsotopePattern from "../widgets/ms/IsotopePattern.svelte";
 import NodeGraph from "../widgets/graph/NodeGraph.svelte";
 import Terminal from "../widgets/term/Terminal.svelte";
 import LatexEditor from "../widgets/latex/LatexEditor.svelte";
+import XrfSpectrum from "../widgets/xrf/XrfSpectrum.svelte";
 import { portfolioTree } from "../lib/termfs";
 import { widgetText } from "../lib/widgets";
 import type { Locale } from "../lib/i18n";
@@ -26,3 +27,4 @@ const tree = widget === "terminal" ? await portfolioTree(locale, text) : null;
 {widget === "nodegraph" && <NodeGraph client:visible text={text} locale={locale} photo={project === "praimg"} />}
 {tree && <Terminal client:visible text={text} locale={locale} root={tree} />}
 {widget === "latex" && <LatexEditor client:visible text={text} locale={locale} />}
+{widget === "xrf" && <XrfSpectrum client:visible text={text} locale={locale} />}

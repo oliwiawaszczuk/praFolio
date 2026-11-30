@@ -6,6 +6,7 @@ summary:
   pl: "Przesunięcia chemiczne, sprzężenia spin-spin i reguła n+1. Uczę się, budując symulator multipletów."
   en: "Chemical shifts, spin-spin coupling and the n+1 rule. Learning by building a multiplet simulator."
 category: notebook   # research | tools | notebook | dev | hardware
+art: multiplet   # grafika okładki bez zdjęcia: multiplet | isotopes | raster | xray
 status: learning   # idea | planned | learning | active | paused | done
 progress: 25   # 0-100, opcjonalnie
 start: "2026-10"
@@ -14,7 +15,7 @@ featured: true   # pokazuj na stronie startowej
 order: 1
 tags: [NMR, spectroscopy, chemistry]
 stack: [TypeScript]
-widget: nmr   # msi | nmr | isotopes | nodegraph | terminal | latex
+widget: nmr   # msi | nmr | isotopes | nodegraph | terminal | latex | xrf
 # Linki = „pinezki” na stronie projektu (brak linków = nic się nie pokazuje). kind: code | demo | web | paper | data | video | docs
 links: []
 # links:

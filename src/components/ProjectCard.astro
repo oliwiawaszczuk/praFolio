@@ -14,22 +14,34 @@ interface Props {
 const { project, locale, index = 0 } = Astro.props;
 const d = project.data;
 const title = tr(d.title, locale);
+// Notebook cards draw their progress as the frame itself instead of a separate bar.
+const ring = d.category === "notebook";
+const pct = d.progress ?? (d.status === "done" ? 100 : 0);
 const searchText = [title, tr(d.summary, locale), ...d.tags, ...d.stack].join(" ").toLowerCase();
 ---
 
 <article
-  class="card rise"
-  style={`--i: ${index}; --cat: var(--cat-${d.category})`}
+  class:list={["card rise", { ring }]}
+  style={`--i: ${index}; --cat: var(--cat-${d.category}); --st: var(--st-${d.status})`}
   data-card
   data-status={d.status}
   data-tags={d.tags.join("|")}
   data-search={searchText}
 >
-  <Cover id={project.id} category={d.category} cover={d.cover} alt={title} />
+  {
+    ring && (
+      <svg class="frame" aria-hidden="true">
+        <rect class="track" width="100%" height="100%" rx="15" />
+        {pct > 0 && <rect class="fill" width="100%" height="100%" rx="15" pathLength="100" style={`--p: ${pct}`} />}
+      </svg>
+    )
+  }
+  <Cover id={project.id} category={d.category} cover={d.cover} art={d.art} alt={title} />
   <div class="body">
     <div class="top">
       <StatusBadge status={d.status} locale={locale} />
       {d.start && <span class="when mono">{fmtMonth(d.start, locale)}</span>}
+      {ring && pct > 0 && <span class="pct mono">{pct}%</span>}
       {d.widget && <span class="lab mono" title="Lab"><Icon name="sparkles" size={14} /></span>}
     </div>
     <h3>
@@ -37,7 +49,7 @@ const searchText = [title, tr(d.summary, locale), ...d.tags, ...d.stack].join(" 
     </h3>
     <p>{tr(d.summary, locale)}</p>
     {
-      d.progress !== undefined && (
+      !ring && d.progress !== undefined && (
         <div class="progress" aria-label={`${d.progress}%`}>
           <i style={`width: ${d.progress}%`} />
         </div>
@@ -68,6 +80,71 @@ const searchText = [title, tr(d.summary, locale), ...d.tags, ...d.stack].join(" 
     border-color: color-mix(in srgb, var(--cat) 45%, transparent);
     transform: translateY(-3px);
     box-shadow: var(--shadow);
+  }
+  .ring {
+    border: 0;
+  }
+  .frame {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  /* Geometry as CSS so the rounded rect follows the card size; attributes are the fallback. */
+  .frame rect {
+    x: 1.25px;
+    y: 1.25px;
+    width: calc(100% - 2.5px);
+    height: calc(100% - 2.5px);
+    rx: calc(var(--radius-lg) - 1.25px);
+    fill: none;
+  }
+  .track {
+    stroke: var(--line-2);
+    stroke-width: 1;
+    transition: stroke var(--t-med);
+  }
+  .fill {
+    stroke: var(--st);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: calc(var(--p) * 1px) 100px;
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--st) 55%, transparent));
+    animation: draw 1.1s var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 80ms + 250ms);
+    transition: stroke-width var(--t-med);
+  }
+  @keyframes draw {
+    from {
+      stroke-dasharray: 0px 100px;
+    }
+  }
+  .ring:hover .fill {
+    stroke-width: 3.5;
+  }
+  .ring:hover .track {
+    stroke: var(--line-3);
+  }
+  .ring[data-status="planned"] .track,
+  .ring[data-status="idea"] .track {
+    stroke: color-mix(in srgb, var(--st) 55%, transparent);
+    stroke-dasharray: 6 6;
+  }
+  .ring[data-status="planned"],
+  .ring[data-status="idea"] {
+    background: color-mix(in srgb, var(--bg-panel) 70%, var(--bg-deep));
+  }
+  .pct {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--st);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fill {
+      animation: none;
+    }
   }
   .card:has(.stretched:focus-visible) {
     outline: 2px solid var(--accent);

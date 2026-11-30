@@ -1,7 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
-import { CATEGORIES, LINK_KINDS, STATUSES, WIDGETS } from "./lib/model";
+import { ARTS, CATEGORIES, LINK_KINDS, STATUSES, WIDGETS } from "./lib/model";
 
 // Bilingual string: Polish is required, English falls back to Polish when missing.
 const t = z.strictObject({ pl: z.string(), en: z.string().optional() });
@@ -28,6 +28,7 @@ const projects = defineCollection({
     featured: z.boolean().default(false),
     order: z.number().default(100),
     cover: z.string().optional(),
+    art: z.enum(ARTS).optional(),
     gallery: z
       .array(z.union([z.string(), z.object({ file: z.string(), caption: t.optional() })]))
       .default([]),

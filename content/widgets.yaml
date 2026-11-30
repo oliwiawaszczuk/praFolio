@@ -317,3 +317,35 @@ latex:
           \end{tabular}
           \caption{DFA scaling exponents.}
       \end{table}
+
+xrf:
+  title: { pl: "Widmo XRF: fluorescencja rentgenowska", en: "XRF spectrum: X-ray fluorescence" }
+  hint: { pl: "Wybierz próbkę albo pierwiastki, zmień napięcie lampy i detektor. Dotknij piku, żeby go opisać.", en: "Pick a sample or elements, change the tube voltage and the detector. Tap a peak to describe it." }
+  sample: { pl: Próbka, en: Sample }
+  elements: { pl: Pierwiastki, en: Elements }
+  voltage: { pl: Napięcie lampy, en: Tube voltage }
+  voltageNote: { pl: "Linia pojawia się dopiero, gdy energia lampy przekroczy krawędź absorpcji.", en: "A line appears only once the tube energy exceeds its absorption edge." }
+  detector: { pl: Detektor, en: Detector }
+  detSdd: { pl: SDD, en: SDD }
+  detPin: { pl: Si-PIN, en: Si-PIN }
+  detProp: { pl: proporcjonalny, en: proportional }
+  fwhmAt: { pl: "rozdzielczość (FWHM) przy 5,9 keV", en: "resolution (FWHM) at 5.9 keV" }
+  scale: { pl: Skala, en: Scale }
+  linear: { pl: liniowa, en: linear }
+  log: { pl: log, en: log }
+  energy: { pl: E / keV, en: E / keV }
+  overlap: { pl: "Nakładają się:", en: "Overlapping:" }
+  noSample: { pl: Wybierz co najmniej jeden pierwiastek., en: Pick at least one element. }
+  noLines: { pl: "Za niskie napięcie: żadna krawędź absorpcji nie jest wzbudzona.", en: "Voltage too low: no absorption edge is excited." }
+  predicted: { pl: Moseley, en: Moseley }
+  edgeK: { pl: krawędź K, en: K edge }
+  edgeL3: { pl: krawędź L₃, en: L₃ edge }
+  edgeL2: { pl: krawędź L₂, en: L₂ edge }
+  moseley: { pl: Prawo Moseleya, en: "Moseley's law" }
+  moseleyNote: { pl: "√E linii Kα rośnie liniowo z liczbą atomową Z. Najcięższe pierwiastki odbiegają od prostej przez efekty relatywistyczne.", en: "√E of the Kα line grows linearly with atomic number Z. The heaviest elements drift off the line due to relativistic effects." }
+  steel: { pl: stal nierdzewna, en: stainless steel }
+  brass: { pl: mosiądz, en: brass }
+  bone: { pl: kość, en: bone }
+  pigments: { pl: pigmenty malarskie, en: paint pigments }
+  solder: { pl: lut, en: solder }
+  soil: { pl: gleba, en: soil }

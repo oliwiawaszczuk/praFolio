@@ -13,7 +13,7 @@ featured: false   # pokazuj na stronie startowej
 order: 1
 tags: [MSI, desktop, node graph]
 stack: [Tauri, Rust, Svelte, Python, FastAPI]
-widget: nodegraph   # msi | nmr | isotopes | nodegraph | terminal | latex
+widget: nodegraph   # msi | nmr | isotopes | nodegraph | terminal | latex | xrf
 cover: screen-ion-image.jpg
 gallery:
   - file: screen-ion-image.jpg

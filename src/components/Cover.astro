@@ -2,18 +2,20 @@
 import { Image } from "astro:assets";
 import { rngFrom } from "../lib/rng";
 import { media } from "../lib/projects";
-import type { Category } from "../lib/model";
+import type { Art, Category } from "../lib/model";
 
 interface Props {
   id: string;
   category: Category;
   cover?: string;
+  /** Generated motif override, e.g. so notebook topics do not all share one picture. */
+  art?: Art;
   alt?: string;
   /** Width hint for the optimised image. */
   width?: number;
   eager?: boolean;
 }
-const { id, category, cover, alt = "", width = 640, eager = false } = Astro.props;
+const { id, category, cover, art, alt = "", width = 640, eager = false } = Astro.props;
 const img = cover ? media(id, cover) : undefined;
 
 // Generated cover art when there is no image: one motif per category, seeded by the project id.
@@ -44,6 +46,75 @@ if (!img) {
     }
     for (const n of nodes)
       shapes += `<rect x="${f(n.x)}" y="${f(n.y)}" width="44" height="24" rx="5" class="node" /><circle cx="${f(n.x + 44)}" cy="${f(n.y + 12)}" r="3" class="dot" /><circle cx="${f(n.x)}" cy="${f(n.y + 12)}" r="3" class="dot" />`;
+  } else if (art === "isotopes") {
+    // Isotope clusters: M, M+1, M+2… sticks with seeded relative abundances.
+    const base = H - 26;
+    shapes = `<line x1="16" x2="${W - 16}" y1="${base}" y2="${base}" class="mk" />`;
+    const clusters = [
+      { x: 46 + r() * 40, n: 3, top: 60 + r() * 40 },
+      { x: 170 + r() * 50, n: 5, top: 100 },
+    ];
+    for (const c of clusters) {
+      let h = c.top;
+      for (let k = 0; k < c.n; k++) {
+        const x = c.x + k * 16;
+        shapes += `<line x1="${f(x)}" x2="${f(x)}" y1="${base}" y2="${f(base - h)}" class="${k === 0 ? "stick hi" : "stick"}" /><circle cx="${f(x)}" cy="${f(base - h)}" r="2.6" class="dot" />`;
+        h *= k === 0 ? 0.35 + r() * 0.6 : 0.3 + r() * 0.5;
+      }
+    }
+    const m = clusters[1];
+    shapes += `<path d="M${f(m.x - 6)} 30H${f(m.x + 70)}" class="mk" /><line x1="${f(m.x)}" x2="${f(m.x)}" y1="26" y2="34" class="ln" /><line x1="${f(m.x + 16)}" x2="${f(m.x + 16)}" y1="26" y2="34" class="ln" />`;
+  } else if (art === "raster") {
+    // MSI ion map: a tissue-shaped blob rastered into pixels, one pixel picked with its spectrum.
+    const S = 12;
+    const cx = W / 2 - 30;
+    const cy = H / 2;
+    const hot = Array.from({ length: 3 }, () => ({ x: cx + (r() - 0.5) * 120, y: cy + (r() - 0.5) * 70 }));
+    let pick = { x: 0, y: 0, v: 0 };
+    for (let y = 14; y < H - 14; y += S) {
+      for (let x = 20; x < W - 110; x += S) {
+        const e = ((x - cx) / 95) ** 2 + ((y - cy) / 62) ** 2 + 0.25 * Math.sin(x / 19 + y / 31);
+        if (e > 1) continue;
+        let v = 0.12;
+        for (const h of hot) v += 0.85 * Math.exp(-((x - h.x) ** 2 + (y - h.y) ** 2) / 900);
+        v = Math.min(1, v + r() * 0.12);
+        if (v > pick.v) pick = { x, y, v };
+        shapes += `<rect x="${x}" y="${y}" width="${S - 2}" height="${S - 2}" rx="1.5" class="px" fill-opacity="${f(v)}" />`;
+      }
+    }
+    const sx = W - 96;
+    shapes += `<rect x="${pick.x - 2}" y="${pick.y - 2}" width="${S + 2}" height="${S + 2}" rx="3" class="pick" />`;
+    shapes += `<path d="M${pick.x + S} ${pick.y + S / 2}L${sx} ${H / 2}" class="mk" />`;
+    let d = "";
+    for (let x = 0; x <= 80; x += 2) {
+      let y = 0;
+      for (const p of [18, 41, 63]) y += Math.exp(-((x - p) ** 2) / 6) * (p === 41 ? 1 : 0.45);
+      d += `${x === 0 ? "M" : "L"}${sx + x} ${f(H / 2 + 26 - y * 50)}`;
+    }
+    shapes += `<path d="${d}" class="ln" />`;
+  } else if (art === "xray") {
+    // Atom shells: a K vacancy is filled from L and the energy leaves as an X-ray photon.
+    const cx = 92 + r() * 16;
+    const cy = H / 2;
+    const radii = [24, 46, 68];
+    for (const R of radii) shapes += `<circle cx="${cx}" cy="${cy}" r="${R}" class="shell" />`;
+    shapes += `<circle cx="${cx}" cy="${cy}" r="7" class="nuc" />`;
+    const a0 = r() * Math.PI * 2;
+    const at = (R: number, a: number) => [cx + R * Math.cos(a), cy + R * Math.sin(a)];
+    radii.forEach((R, k) => {
+      const n = [2, 6, 7][k];
+      for (let i = 0; i < n; i++) {
+        const [x, y] = at(R, a0 * (k + 1) + (i / n) * Math.PI * 2);
+        shapes += `<circle cx="${f(x)}" cy="${f(y)}" r="3" class="${k === 0 && i === 0 ? "hole" : "el"}" />`;
+      }
+    });
+    const [hx, hy] = at(24, a0);
+    const [lx, ly] = at(46, a0 + 0.5);
+    shapes += `<path d="M${f(lx)} ${f(ly)}Q${f((lx + hx) / 2 + 10)} ${f((ly + hy) / 2 - 10)} ${f(hx)} ${f(hy)}" class="ln" />`;
+    // Photon: a sine wave leaving the atom to the right.
+    let d = "";
+    for (let x = 0; x <= 110; x += 2) d += `${x ? "L" : "M"}${f(cx + 80 + x)} ${f(cy - 20 + 9 * Math.sin(x / 6))}`;
+    shapes += `<path d="${d}" class="ln" /><path d="M${f(cx + 190)} ${f(cy - 27)}L${f(cx + 200)} ${f(cy - 20)}L${f(cx + 190)} ${f(cy - 13)}" class="ln" />`;
   } else if (category === "notebook") {
     const n = 2 + Math.floor(r() * 4);
     const J = 10 + r() * 10;
@@ -179,6 +250,40 @@ if (!img) {
     fill: var(--bg-panel-2);
     stroke: color-mix(in srgb, var(--cat) 60%, transparent);
     stroke-width: 1.2;
+  }
+  .cover :global(.stick) {
+    stroke: var(--cat);
+    stroke-width: 2.4;
+    opacity: 0.7;
+  }
+  .cover :global(.stick.hi) {
+    opacity: 1;
+  }
+  .cover :global(.px) {
+    fill: var(--cat);
+  }
+  .cover :global(.pick) {
+    fill: none;
+    stroke: var(--text-strong);
+    stroke-width: 1.4;
+  }
+  .cover :global(.shell) {
+    fill: none;
+    stroke: var(--cat);
+    stroke-width: 1;
+    opacity: 0.45;
+  }
+  .cover :global(.nuc) {
+    fill: var(--cat);
+  }
+  .cover :global(.el) {
+    fill: var(--cat);
+    opacity: 0.8;
+  }
+  .cover :global(.hole) {
+    fill: var(--bg-deepest);
+    stroke: var(--text-strong);
+    stroke-width: 1.4;
   }
   .cover :global(.bar) {
     fill: var(--line-3);

@@ -12,7 +12,7 @@ end: "now"   # RRRR-MM albo now
 order: 0
 tags: [LaTeX, notes, desktop]
 stack: [Tauri, Rust, Svelte, CodeMirror, Tectonic, pdf.js]
-widget: latex   # msi | nmr | isotopes | nodegraph | terminal | latex
+widget: latex   # msi | nmr | isotopes | nodegraph | terminal | latex | xrf
 cover: screen-editor.jpg
 gallery:
   - file: screen-editor.jpg

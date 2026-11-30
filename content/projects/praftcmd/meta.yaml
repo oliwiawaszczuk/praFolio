@@ -12,7 +12,7 @@ end: "now"   # RRRR-MM albo now
 order: 4
 tags: [terminal, developer tools, macOS]
 stack: [Tauri, Rust, Svelte]
-widget: terminal   # msi | nmr | isotopes | nodegraph | terminal | latex
+widget: terminal   # msi | nmr | isotopes | nodegraph | terminal | latex | xrf
 cover: screen-git.jpg
 gallery:
   - file: screen-git.jpg

@@ -6,10 +6,11 @@ summary:
   pl: "Od widma w pikselu do mapy związku: matryca, rastrowanie, binning, normalizacja i pułapki każdego kroku."
   en: "From a spectrum per pixel to a compound map: matrix, rastering, binning, normalisation and the traps at every step."
 category: notebook   # research | tools | notebook | dev | hardware
-status: learning   # idea | planned | learning | active | paused | done
-progress: 50   # 0-100, opcjonalnie
-start: "2026-09"
-end: "now"   # RRRR-MM albo now
+art: raster   # grafika okładki bez zdjęcia: multiplet | isotopes | raster | xray
+status: paused   # idea | planned | learning | active | paused | done
+progress: 80   # 0-100, opcjonalnie
+start: "2025-10"
+end: "2026-10"   # RRRR-MM albo now
 order: 3
 tags: [MSI, imaging, data processing]
 stack: [Python]

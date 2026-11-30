@@ -31,6 +31,8 @@
   --hover: rgba(255, 255, 255, 0.05);
   --backdrop: rgba(0, 0, 0, 0.6);
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-lift: 0 22px 44px -16px rgba(0, 0, 0, 0.75), 0 6px 14px rgba(0, 0, 0, 0.35);
+  --shadow-lift-hi: 0 30px 60px -18px rgba(0, 0, 0, 0.85), 0 8px 18px rgba(0, 0, 0, 0.4);
 
   --ok: #7bc47f;
   --danger: #ff6b6b;

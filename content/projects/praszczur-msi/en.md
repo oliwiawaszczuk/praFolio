@@ -1,27 +1,28 @@
 > The source data is not public. The widget above runs on a **synthetic** section that reproduces the same effects.
-
+ 
 ## Question
-
-Mass spectrometry imaging (MALDI-MSI) records a full mass spectrum in every pixel of a tissue section. From thousands of spectra I want images of single compounds, e.g. neurotransmitters tagged with the FMP-10 reagent. Before comparing anything, though, I need to know **which processing steps help and which ones quietly break the result**.
-
+ 
+Mass spectrometry imaging (MALDI-MSI) gives a full mass spectrum at every pixel of the tissue. From thousands of these spectra I want to extract images of single compounds, e.g. neurotransmitters labelled with the FMP-10 reagent. Before comparing anything, though, I need to know **which processing steps help and which ones quietly break the result**.
+ 
 ## Data
-
-- coronal rat-brain section, MALDI-TOF, continuous mode,
-- over ten thousand pixels, each with a ~36k-point spectrum,
-- 300–1500 Da range.
-
+ 
+- coronal section of a rat brain, MALDI-TOF, continuous mode,
+- FMP-10 derivatisation, positive ion mode,
+- spatial resolution: 150 µm,
+- over ten thousand pixels, each with a spectrum of ~36k points,
+- m/z range 300–1500.
 ## What is already visible
-
-- **The detector offset** is not zero. It is most of the raw TIC, so TIC normalisation before baseline removal stamps scan artefacts onto the image.
+ 
+- **The detector offset** is not zero. It makes up most of the raw TIC, so TIC normalisation before baseline subtraction carries scan artefacts into the image.
 - **Noise depends on m/z** and is correlated between neighbouring points, so the SNR threshold has to be local.
-- **Peaks widen with m/z**, and a typical 0.3 Da bin squeezes a whole peak into one point. Close ions from different regions can then merge.
-
+- **Peaks get wider with m/z.** With a typical 0.3 bin a whole peak fits into a single bin, so ions less than 0.3 apart land in the same bin and their images from different regions merge.
 ## Method
-
-Semi-synthetic tests (peaks injected into real background), peak detection methods compared at a fixed false-alarm rate, then validation on real data.
-
+ 
+Semi-synthetic tests (peaks injected into real background), comparison of peak-detection methods at a fixed false-alarm rate, and validation on real data.
+ 
 ## Next
-
+ 
 - choosing region markers (striatum, cortex, white matter),
 - comparing normalisations after baseline correction,
-- spatial segmentation and comparison with an atlas.
+- spatial segmentation and comparison with the atlas.
+ 

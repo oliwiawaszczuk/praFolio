@@ -16,14 +16,55 @@
 </section>
 
 <style>
+  /* Raised card with an offset plate underneath, so the interactive part reads as separate from the prose. */
   .frame {
+    --plate: 10px;
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 14px;
+    margin: 0 var(--plate) var(--plate) 0;
     padding: 16px;
-    background: var(--bg-panel);
-    border: 1px solid var(--line-2);
+    background: var(--bg-panel-2);
+    border: 1px solid var(--accent-a40);
     border-radius: var(--radius-lg);
+    box-shadow:
+      var(--plate) var(--plate) 0 -1px var(--bg-deep),
+      var(--plate) var(--plate) 0 0 var(--accent-a25),
+      var(--shadow-lift);
+    transition:
+      transform 0.35s var(--ease),
+      box-shadow 0.35s var(--ease),
+      border-color 0.35s var(--ease);
+  }
+  .frame::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 24px;
+    right: 24px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    .frame:hover {
+      transform: translate(-3px, -3px);
+      border-color: var(--accent-a70);
+      box-shadow:
+        calc(var(--plate) + 3px) calc(var(--plate) + 3px) 0 -1px var(--bg-deep),
+        calc(var(--plate) + 3px) calc(var(--plate) + 3px) 0 0 var(--accent-a40),
+        var(--shadow-lift-hi);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .frame {
+      transition: none;
+    }
+    .frame:hover {
+      transform: none;
+    }
   }
   header {
     display: flex;
@@ -67,8 +108,9 @@
   }
   @media (max-width: 560px) {
     .frame {
+      --plate: 6px;
       padding: 12px;
-      margin-inline: -4px;
+      margin-left: -4px;
     }
   }
 </style>

@@ -1,0 +1,21 @@
+# Metadane projektu. Opis: pl.md / en.md obok. Pliki zdjęć wrzucaj do tego folderu.
+title:
+  pl: "Spektroskopia rentgenowska"
+  en: "X-ray spectroscopy"
+summary:
+  pl: "Linie Kα i Kβ, krawędzie absorpcji i prawo Moseleya. Zaczynam od fluorescencji (XRF), potem XPS i XAS."
+  en: "Kα and Kβ lines, absorption edges and Moseley's law. Starting with fluorescence (XRF), then XPS and XAS."
+category: notebook   # research | tools | notebook | dev | hardware
+art: xray   # grafika okładki bez zdjęcia: multiplet | isotopes | raster | xray
+status: planned   # idea | planned | learning | active | paused | done
+start: "2026-12"
+order: 4
+tags: [X-ray, XRF, spectroscopy, elemental analysis]
+stack: [TypeScript]
+widget: xrf   # msi | nmr | isotopes | nodegraph | terminal | latex | xrf
+# Linki = „pinezki” na stronie projektu (brak linków = nic się nie pokazuje). kind: code | demo | web | paper | data | video | docs
+links: []
+# links:
+#   - kind: code
+#     url: https://github.com/oliwiawaszczuk/...
+related: [mass-spec, nmr]
