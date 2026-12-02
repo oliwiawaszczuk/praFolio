@@ -33,3 +33,5 @@ links: []
 #   - kind: code
 #     url: https://github.com/oliwiawaszczuk/...
 related: [pracad, praftcmd]
+# Repo GitHub z wydaniami: strona pokazuje przyciski „Pobierz” najnowszej wersji (aktualizuje się sama).
+release: oliwiawaszczuk/praTexEditOR

@@ -122,6 +122,11 @@ links:
   github: { pl: GitHub, en: GitHub }
   orcid: { pl: ORCID, en: ORCID }
 
+os:
+  macos: { pl: macOS, en: macOS }
+  windows: { pl: Windows, en: Windows }
+  linux: { pl: Linux, en: Linux }
+
 ui:
   menu: { pl: Więcej, en: More }
   close: { pl: Zamknij, en: Close }
@@ -164,6 +169,13 @@ ui:
   nextImage: { pl: Następne zdjęcie, en: Next image }
   enlarge: { pl: Powiększ, en: Enlarge }
   pathTitle: { pl: Droga, en: Path }
+  # Sekcja „Pobierz” (projekty z polem release w meta.yaml)
+  download: { pl: Pobierz, en: Download }
+  downloadYours: { pl: twój system, en: your system }
+  downloadAll: { pl: Wszystkie wydania, en: All releases }
+  macHint:
+    pl: "Appka nie jest podpisana u Apple: przy pierwszym uruchomieniu otwórz Ustawienia systemowe → Prywatność i ochrona → „Otwórz mimo to”."
+    en: "The app is not signed with Apple: on first launch open System Settings → Privacy & Security → “Open Anyway”."
 
 logKinds:
   start: { pl: start, en: started }

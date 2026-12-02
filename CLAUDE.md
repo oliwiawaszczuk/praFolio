@@ -28,7 +28,7 @@ content/projects/<id>/   meta.yaml (schemat: src/content.config.ts) + pl.md/en.m
 src/pages/[...path].astro   jeden router: NAV × locale + p/<id>
 src/layouts/AppShell.astro  sidebar (desktop), topbar + tabbar + arkusz „Więcej” (mobile), observer animacji
 src/views/                  Home, List (filtry), Project, Log, About
-src/components/             Card, Cover (generowana grafika), LinkPins („pinezki”, brak linków = nic), ToolShowcase (zrzuty narzędzi na starcie), Gallery, Widget
+src/components/             Card, Cover (generowana grafika), LinkPins („pinezki”, brak linków = nic), ToolShowcase (zrzuty narzędzi na starcie), Gallery, Widget, Downloads (`release: właściciel/repo` w meta.yaml → najnowszy release z GitHuba: snapshot przy buildzie + odświeżenie w przeglądarce)
 src/widgets/                msi/ (syntetyczny mózg szczura), nmr/, ms/ (izotopy), graph/ (node graph)
 src/lib/                    site.ts (YAML + zod), projects.ts (media), i18n.ts, nav.ts
 ```

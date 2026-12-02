@@ -12,7 +12,7 @@ const UI_KEYS = [
   "lab", "labHint", "loadingWidget", "gallery", "galleryEmpty", "prev", "next",
   "related", "period", "now", "stack", "tags", "progress", "status", "language", "seeAll", "projectsCount",
   "details", "contact", "plannedSlot", "notFound", "goHome", "footer", "prevImage", "nextImage", "enlarge",
-  "pathTitle",
+  "pathTitle", "download", "downloadYours", "downloadAll", "macHint",
 ] as const;
 
 const siteSchema = z.object({
@@ -31,6 +31,7 @@ const siteSchema = z.object({
   status: strMap(["idea", "planned", "learning", "active", "paused", "done"]),
   logKinds: strMap(["start", "progress", "learn", "ship", "idea"]),
   links: z.record(z.string(), t),
+  os: strMap(["macos", "windows", "linux"]),
   ui: strMap(UI_KEYS),
   about: z.object({
     seeking: z.strictObject({ label: t, text: t, open: t, forms: z.array(t), write: t }),

@@ -7,9 +7,11 @@ import LinkPins from "../components/LinkPins.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import Widget from "../components/Widget.astro";
 import Gallery from "../components/Gallery.svelte";
+import Downloads from "../components/Downloads.svelte";
 import Icon from "../ui/Icon.astro";
 import { getSite } from "../lib/site";
 import { getBody, getProjects, media, type Project } from "../lib/projects";
+import { getRelease } from "../lib/release";
 import { sectionOf } from "../lib/nav";
 import { fmtMonth, href, tr, type Locale } from "../lib/i18n";
 
@@ -46,6 +48,14 @@ const gallery = await Promise.all(
 const period = d.start
   ? `${fmtMonth(d.start, locale)}${d.end ? ` – ${d.end === "now" ? tr(site.ui.now, locale) : fmtMonth(d.end, locale)}` : ""}`
   : "";
+const release = d.release ? await getRelease(d.release) : null;
+const dlLabels = {
+  title: tr(site.ui.download, locale),
+  yours: tr(site.ui.downloadYours, locale),
+  all: tr(site.ui.downloadAll, locale),
+  macHint: tr(site.ui.macHint, locale),
+  os: { macos: tr(site.os.macos, locale), windows: tr(site.os.windows, locale), linux: tr(site.os.linux, locale) },
+};
 const labels = Object.fromEntries(
   (["enlarge", "close", "prevImage", "nextImage"] as const).map((k) => [k, tr(site.ui[k], locale)]),
 );
@@ -120,6 +130,7 @@ const labels = Object.fromEntries(
     </div>
 
     <aside class="side rise" style="--i: 2">
+      {d.release && <Downloads client:idle repo={d.release} initial={release} labels={dlLabels} />}
       <LinkPins project={project} locale={locale} />
       {
         d.stack.length > 0 && (

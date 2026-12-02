@@ -43,6 +43,10 @@ const projects = defineCollection({
       )
       .default([]),
     related: z.array(z.string()).default([]),
+    release: z
+      .string()
+      .regex(/^[\w.-]+\/[\w.-]+$/, "format: właściciel/repo")
+      .optional(),
   }),
 });
 
