@@ -85,12 +85,6 @@ sections:
     lead:
       pl: Mikrokontrolery, czujniki, prototypy i CAD. Część skończona, część czeka na swoją kolej - kiedyś wrócę.
       en: Microcontrollers, sensors, prototypes and CAD. Some finished, some waiting their turn - I will come back to them one day.
-  log:
-    title: { pl: Dziennik, en: Log }
-    short: { pl: Dziennik, en: Log }
-    lead:
-      pl: Krótkie wpisy o postępach. Małe kroki, ale widać kierunek.
-      en: Short progress notes. Small steps, but the direction shows.
   about:
     title: { pl: O mnie, en: About }
     short: { pl: O mnie, en: About }
@@ -176,13 +170,6 @@ ui:
   macHint:
     pl: "Appka nie jest podpisana u Apple: przy pierwszym uruchomieniu otwórz Ustawienia systemowe → Prywatność i ochrona → „Otwórz mimo to”."
     en: "The app is not signed with Apple: on first launch open System Settings → Privacy & Security → “Open Anyway”."
-
-logKinds:
-  start: { pl: start, en: started }
-  progress: { pl: postęp, en: progress }
-  learn: { pl: nauka, en: learning }
-  ship: { pl: gotowe, en: shipped }
-  idea: { pl: pomysł, en: idea }
 
 about:
   # Wyróżniona karta pod imieniem w „O mnie”.

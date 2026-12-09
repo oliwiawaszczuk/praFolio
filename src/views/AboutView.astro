@@ -2,7 +2,7 @@
 import { getEntry, render } from "astro:content";
 import Icon from "../ui/Icon.astro";
 import { getSite } from "../lib/site";
-import { href, tr, type Locale } from "../lib/i18n";
+import { tr, type Locale } from "../lib/i18n";
 import type { IconName } from "../ui/icons";
 
 interface Props {
@@ -106,11 +106,6 @@ const linkIcon = (kind: string): IconName => (kind === "github" ? "github" : kin
         ))
       }
     </ol>
-    <a class="btn log-link" href={href(locale, "log")}>
-      <Icon name="timeline" size={16} />
-      {tr(site.sections.log.title, locale)}
-      <Icon name="arrowRight" size={16} />
-    </a>
   </aside>
 </div>
 
@@ -130,10 +125,6 @@ const linkIcon = (kind: string): IconName => (kind === "github" ? "github" : kin
 </section>
 
 <style>
-  .log-link {
-    align-self: flex-start;
-    margin-top: 14px;
-  }
   .top {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

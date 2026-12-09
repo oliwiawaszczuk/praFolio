@@ -4,7 +4,6 @@ import AppShell from "../layouts/AppShell.astro";
 import HomeView from "../views/HomeView.astro";
 import ListView from "../views/ListView.astro";
 import ProjectView from "../views/ProjectView.astro";
-import LogView from "../views/LogView.astro";
 import AboutView from "../views/AboutView.astro";
 import { getProjects, type Project } from "../lib/projects";
 import { getSite } from "../lib/site";
@@ -15,7 +14,7 @@ import type { Category } from "../lib/model";
 type Props = {
   locale: Locale;
   path: string;
-  view: "home" | "list" | "project" | "log" | "about";
+  view: "home" | "list" | "project" | "about";
   category?: Category;
   project?: Project;
 };
@@ -58,6 +57,5 @@ const description = view === "project" ? tr(project!.data.summary, locale) : vie
   {view === "home" && <HomeView locale={locale} />}
   {view === "list" && <ListView locale={locale} category={category!} />}
   {view === "project" && <ProjectView locale={locale} project={project!} />}
-  {view === "log" && <LogView locale={locale} />}
   {view === "about" && <AboutView locale={locale} />}
 </AppShell>
